@@ -679,6 +679,54 @@
         .fdetail .dimg{height:210px}
         .food-excl td:first-child{width:40%}
       }
+      /* ---- 메인 대시보드 ---- */
+      .home-page{margin-top:20px;display:flex;flex-direction:column;gap:16px}
+      .home-page[hidden]{display:none}
+      .home-entries{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .home-entry{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+      .home-entry .hk{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--accent-ink);margin:0 0 6px}
+      .home-entry h2{font-size:23px;margin:0 0 8px;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+      .home-entry h2 span{color:var(--accent-ink)}
+      .home-entry .hd{margin:0 0 14px;color:var(--ink2);font-size:14.5px;line-height:1.6}
+      .home-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+      .home-go{font-size:15px;padding:11px 18px}
+      .home-mine{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 20px}
+      .hm-stat{min-width:84px}
+      .hm-stat .dk{font-size:12.5px;font-weight:700;color:var(--ink2);margin:0}
+      .hm-stat .dn{font-size:27px;font-weight:800;line-height:1.15;margin:0}
+      .hm-stat .dn small{font-size:14px;font-weight:700;color:var(--ink3);margin-left:2px}
+      .hm-stat.buy .dn{color:var(--buy)}
+      .hm-btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+      .home-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+      .home-two .top10{margin:0}
+      .home-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+      .home-card h2{font-size:21px;margin:0 0 4px;font-weight:800}
+      .home-card h2 span{color:var(--accent-ink)}
+      .home-note{margin:0 0 12px;color:var(--ink2);font-size:13.5px;line-height:1.6}
+      .home-news{list-style:none;margin:0;padding:0}
+      .home-news li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+      .home-news li:first-child{border-top:0;padding-top:2px}
+      .home-news .nd{flex:none;font-weight:800;color:var(--accent-ink);font-size:13px;padding-top:1px;white-space:nowrap}
+      .home-latest-h{font-size:14px;font-weight:800;margin:16px 0 2px}
+      .rgroup{margin-top:18px}
+      .rgroup h3{font-size:16px;margin:0 0 2px;font-weight:800}
+      .rgroup h3 .rn{font-size:12.5px;color:var(--ink3);font-weight:600;margin-left:6px}
+      .rlist{list-style:none;margin:0;padding:0}
+      .rlist li{border-top:1px solid var(--line)}
+      .rlist a{display:flex;align-items:center;gap:9px;padding:8px 2px;text-decoration:none;color:var(--ink)}
+      .rlist a:hover .t10name{text-decoration:underline;text-underline-offset:3px}
+      .rlist .t10rank{flex:none;font-size:12px;font-weight:800;color:var(--accent-ink);min-width:30px}
+      .rlist li:nth-child(-n+3) .t10rank{color:#fff;background:var(--accent);border-radius:999px;text-align:center;padding:2px 0}
+      .rlist .t10name{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .rlist .t10meta{flex:none;font-size:12px;color:var(--ink3);white-space:nowrap}
+      .rlist .fbadge2{flex:none;background:#a86f14;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
+      @media (max-width:760px){
+        .home-entries{grid-template-columns:1fr}
+        .home-two{grid-template-columns:1fr}
+        .rlist .t10name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+        .rlist a{flex-wrap:wrap}
+        .hm-btns{margin-left:0}
+      }
     </style>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
@@ -771,7 +819,8 @@
 
       <div id="appContent" hidden>
       <nav class="viewnav" aria-label="목록 보기 방식">
-        <button class="viewtab" type="button" data-viewtab="catalog" aria-pressed="true">전체 목록</button>
+        <button class="viewtab" type="button" data-viewtab="home" aria-pressed="true">메인</button>
+        <button class="viewtab" type="button" data-viewtab="catalog" aria-pressed="false">전체 목록</button>
         <button class="viewtab pick" type="button" data-viewtab="picked" aria-pressed="false">담은 목록<span class="vn" id="pickedNavCount">0개</span></button>
         <button class="viewtab buy" type="button" data-viewtab="bought" aria-pressed="false">구매한 목록<span class="vn" id="boughtNavCount">0개</span></button>
         <button class="viewtab" type="button" data-viewtab="dashboard" aria-pressed="false">내 기록</button>
@@ -797,6 +846,75 @@
           <li>가격은 2023~2026년 영상·블로그 시점 기준이라 지금 가격과 다를 수 있고, 같은 제품도 출처마다 차이가 있어요. 확인 안 된 건 ‘가격 미확인’으로 적었어요.</li>
         </ul>
       </div></details>
+
+      <section class="home-page" id="homeView" aria-label="메인 대시보드">
+        <div class="home-entries">
+          <article class="home-entry">
+            <p class="hk">쇼핑리스트</p>
+            <h2>돈키호테 · 편의점 <span id="homeShopN">215개</span></h2>
+            <p class="hd">한국 유튜브 여러 영상에서 공통으로 추천된 제품만 모았어요. 전체 목록에서 검색하고, 살 것만 담고, 산 것까지 체크할 수 있어요.</p>
+            <div class="home-chips">
+              <span class="stat">돈키호테 <b id="homeDonkiN">141개</b></span>
+              <span class="stat">일본 편의점 <b id="homeConvN">74개</b></span>
+              <span class="stat">카테고리 <b>16개</b></span>
+              <span class="stat">출처 영상 <b>77개</b></span>
+            </div>
+            <button class="btn primary home-go" type="button" data-viewtab="catalog">쇼핑리스트 보러 가기</button>
+          </article>
+          <article class="home-entry">
+            <p class="hk">오사카 맛집</p>
+            <h2>강력추천 맛집 <span>38곳</span></h2>
+            <p class="hd">할명수·또간집 같은 한국 유튜브에서 TOP Pick으로 강하게 추천하거나 여러 영상에서 반복 추천된 곳만 골랐어요. 지역·종류별로 찾고, 가고 싶은 곳을 담아 둘 수 있어요.</p>
+            <div class="home-chips">
+              <span class="stat">숙소 도보권(도톤보리·난바) <b>24곳</b></span>
+              <span class="stat">지역 <b>5개 권역</b></span>
+              <span class="stat">근거 영상 <b>6편</b></span>
+              <span class="stat">담은 곳 <b id="homeFoodPickedN">0곳</b></span>
+            </div>
+            <button class="btn primary home-go" type="button" data-viewtab="food">맛집 보러 가기</button>
+          </article>
+        </div>
+
+        <div class="home-mine" aria-label="내 현황 요약">
+          <div class="hm-stat"><p class="dk">담은 제품</p><p class="dn" id="homePickedN">0<small>개</small></p></div>
+          <div class="hm-stat buy"><p class="dk">구매한 제품</p><p class="dn" id="homeBoughtN">0<small>개</small></p></div>
+          <div class="hm-stat"><p class="dk">담은 맛집</p><p class="dn" id="homeFoodN">0<small>곳</small></p></div>
+          <div class="hm-btns">
+            <button class="btn" type="button" data-viewtab="picked">담은 목록</button>
+            <button class="btn" type="button" data-viewtab="bought">구매한 목록</button>
+            <button class="btn" type="button" data-viewtab="dashboard">내 기록</button>
+          </div>
+        </div>
+
+        <div class="home-two">
+          <div class="top10" id="homeTop10"></div>
+          <div class="top10">
+            <h3>최신 정보</h3>
+            <p class="t10note">목록에 새로 더해지거나 바뀐 내용이에요.</p>
+            <ul class="home-news">
+              <li><span class="nd">2026.12.1</span><span><b>오사카 맛집 38곳 추가</b> — 한국 유튜브 강력추천 기준으로 조사한 맛집을 새 탭으로 넣었어요. 숙소 도보권이 24곳이에요.</span></li>
+              <li><span class="nd">2026.12.1</span><span><b>산테 FX 네오 정보 보강</b> — 실물 사진으로 교체하고 대표 가격 ¥518(쯔루하 드럭스토어, 세포함)을 확인했어요. 제2류 의약품 주의사항도 함께 적었어요.</span></li>
+              <li><span class="nd">2026.11.16</span><span><b>신규 제품 23개 등록</b> — 돈키호테 22개 · 편의점 1개. 주간 업데이트 영상(V36~V42) 기준으로 골랐어요.</span></li>
+            </ul>
+            <p class="home-latest-h">최근 등록·보강된 제품</p>
+            <ol id="homeLatestList"></ol>
+          </div>
+        </div>
+
+        <div class="home-card">
+          <div class="picked-head">
+            <div>
+              <h2>지역별 맛집 <span>TOP 10</span></h2>
+              <p>오사카 맛집 38곳을 지역별로 나눠, 대표 곳만 골라 보여줘요. 순서는 TripBest·할명수 TOP 3·또간집 1등·미슐랭 같은 배지를 먼저 두고, 그다음 근거 영상 수와 교차 확인 여부로 정했어요. 누르면 맛집 탭에서 그 가게 상세가 열려요.</p>
+            </div>
+            <div class="picked-actions">
+              <button class="btn primary" type="button" data-viewtab="food">맛집 전체 보기</button>
+            </div>
+          </div>
+          <div class="home-chips" id="homeAreaStats" style="margin-top:14px"></div>
+          <div id="homeRegionLists"></div>
+        </div>
+      </section>
 
       <div class="toolbar" id="toolbar">
         <button class="btn filter-toggle" id="filterToggle" type="button" aria-expanded="true">필터·정렬 접기</button>
@@ -9422,6 +9540,7 @@
       renderPickedPage();
       renderBoughtPage();
       renderDashboard();
+      renderHome();
       renderSyncPanel();
     }
     var toastEl = document.getElementById("toast"), toastTimer = null;
@@ -10127,7 +10246,7 @@
       if (det) det.textContent = parts.join(" ");
     }
     // ---- purchased page + dashboard + view switching ----
-    var currentView = "catalog";
+    var currentView = "home";
     function pickedItems(){ return ITEMS.filter(function(p){ return picked[p.id] && !deleted[p.id]; }); }
     function boughtItems(){ return ITEMS.filter(function(p){ return picked[p.id] && bought[p.id] && !deleted[p.id]; }); }
     function remainingItems(){ return ITEMS.filter(function(p){ return picked[p.id] && !bought[p.id] && !deleted[p.id]; }); }
@@ -10364,6 +10483,89 @@
       if (mb) { var remain = filtered.length - listState.histLimit; mb.hidden = remain <= 0; mb.textContent = remain > 0 ? "이력 더 보기 (남은 " + remain + "개)" : "이력 더 보기"; }
       document.querySelectorAll("[data-histfilter]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-histfilter") === listState.histFilter ? "true" : "false"); });
     }
+    // ---- 메인 대시보드 ----
+    // 지역 안에서의 대표 순: 공식·방송 순위 배지(TripBest N위, 할명수 TOP 3,
+    // 또간집 1등, 미슐랭)를 먼저, 그다음 근거 영상 수와 교차 확인 여부로 정한다.
+    function foodScore(r){
+      var s = 0;
+      if (r.badge) {
+        var m = r.badge.match(/(\d+)\s*위/);
+        if (m) s += 100 - parseInt(m[1], 10);
+        else if (r.badge.indexOf("1등") > -1 || r.badge.indexOf("최애") > -1) s += 95;
+        else if (r.badge.indexOf("TOP") > -1) s += 90;
+        else s += 80;
+      }
+      s += (r.vids ? r.vids.length : 0);
+      if (r.extra) s += 0.5;
+      return s;
+    }
+    function renderHome(){
+      var total = document.getElementById("homeShopN");
+      if (!total) return;
+      var main = ITEMS.filter(function(p){ return !p.nc && !deleted[p.id]; });
+      var donki = main.filter(function(p){ return p.store === "donki"; }).length;
+      var conv = main.filter(function(p){ return p.store === "conv"; }).length;
+      total.textContent = main.length + "개";
+      var hd = document.getElementById("homeDonkiN"); if (hd) hd.textContent = donki + "개";
+      var hc = document.getElementById("homeConvN"); if (hc) hc.textContent = conv + "개";
+      var savN = Object.keys(picked).filter(function(id){ return !deleted[id]; }).length;
+      var buyN = Object.keys(bought).filter(function(id){ return !deleted[id] && picked[id]; }).length;
+      var hp = document.getElementById("homePickedN"); if (hp) hp.innerHTML = savN + "<small>개</small>";
+      var hb = document.getElementById("homeBoughtN"); if (hb) hb.innerHTML = buyN + "<small>개</small>";
+      var hasFood = typeof FOOD !== "undefined" && typeof foodPicked !== "undefined";
+      var foodN = hasFood ? Object.keys(foodPicked).length : 0;
+      var hf = document.getElementById("homeFoodN"); if (hf) hf.innerHTML = foodN + "<small>곳</small>";
+      var hfp = document.getElementById("homeFoodPickedN"); if (hfp) hfp.textContent = foodN + "곳";
+      var t10 = document.getElementById("homeTop10");
+      if (t10) {
+        var alive = TOP10.filter(function(p){ return !deleted[p.id]; });
+        var h = "<h3>많이 언급된 TOP 10</h3><p class=\"t10note\">쇼핑리스트에서 여러 영상이 공통으로 추천한 제품 순위예요. 언급 건수가 많은 순, 동점이면 근거 영상이 많은 순으로 정했어요. 누르면 제품 상세로 이동해요.</p><ol>";
+        alive.forEach(function(p){
+          h += '<li><a href="#' + p.id + '" data-goto="' + p.id + '"><span class="t10rank">' + RANK[p.id] + '위</span><span class="t10name">' + esc(p.name) + '</span><span class="t10meta">' + esc(mentionShort(p)) + " · " + (p.store === "donki" ? "돈키호테" : "편의점") + "</span></a></li>";
+        });
+        h += "</ol>";
+        t10.innerHTML = h;
+      }
+      var lat = document.getElementById("homeLatestList");
+      if (lat) {
+        var recents = ITEMS.filter(function(p){ return p.addedDate && !deleted[p.id]; }).sort(function(a, b){
+          if (a.addedDate === b.addedDate) return 0;
+          return a.addedDate < b.addedDate ? 1 : -1;
+        }).slice(0, 6);
+        lat.innerHTML = recents.map(function(p){
+          var parts = p.addedDate.split("-");
+          var dl = parts.length === 3 ? (parseInt(parts[1], 10) + "." + parseInt(parts[2], 10)) : p.addedDate;
+          return '<li><a href="#' + p.id + '" data-goto="' + p.id + '"><span class="t10rank">' + dl + '</span><span class="t10name">' + esc(p.name) + '</span><span class="t10meta">' + esc(p.cat || "") + " · " + (p.store === "donki" ? "돈키호테" : "편의점") + "</span></a></li>";
+        }).join("");
+      }
+      if (hasFood) {
+        var areas = ["도톤보리·난바", "우메다·북쪽", "신세카이", "덴노지", "그 외"];
+        var chips = document.getElementById("homeAreaStats");
+        if (chips) {
+          chips.innerHTML = areas.map(function(a){
+            var n = FOOD.filter(function(r){ return r.areaG === a; }).length;
+            return '<span class="stat">' + a + " <b>" + n + "곳</b></span>";
+          }).join("");
+        }
+        var wrap = document.getElementById("homeRegionLists");
+        if (wrap) {
+          wrap.innerHTML = areas.map(function(a){
+            var list = FOOD.filter(function(r){ return r.areaG === a; }).slice().sort(function(x, y){
+              var d = foodScore(y) - foodScore(x);
+              if (d) return d;
+              return x.n - y.n;
+            });
+            var top = list.slice(0, 10);
+            var h = '<div class="rgroup"><h3>' + a + '<span class="rn">' + list.length + "곳 중 " + top.length + "곳</span></h3><ol class=\"rlist\">";
+            top.forEach(function(r, i){
+              h += '<li><a href="#' + r.id + '" data-goto="' + r.id + '"><span class="t10rank">' + (i + 1) + '위</span><span class="t10name">' + esc(r.name) + "</span>" + (r.badge ? '<span class="fbadge2">' + esc(r.badge) + "</span>" : "") + '<span class="t10meta">' + esc(r.kind) + " · " + esc(r.price) + "</span></a></li>";
+            });
+            h += "</ol></div>";
+            return h;
+          }).join("");
+        }
+      }
+    }
     function setView(v){
       currentView = v;
       document.querySelectorAll("[data-viewtab]").forEach(function(b){
@@ -10380,6 +10582,9 @@
       var fv = document.getElementById("foodView");
       if (fv) fv.hidden = v !== "food";
       if (v === "food") renderFood();
+      var hv = document.getElementById("homeView");
+      if (hv) hv.hidden = v !== "home";
+      if (v === "home") renderHome();
       var isCat = v === "catalog";
       [".notice", ".toolbar", ".flow"].forEach(function(sel){
         var el = document.querySelector(sel);
@@ -10816,6 +11021,7 @@
         var b = document.getElementById(bid);
         if (b) b.disabled = dis;
       });
+      renderHome();
     }
     // ---- 맛집 필터·목록 ----
     var FOOD_AREAS = ["전체", "도톤보리·난바", "신세카이", "우메다·북쪽", "덴노지", "그 외"];
@@ -11145,6 +11351,7 @@
     renderChips();
     render();
     updateCount();
+    setView("home");
     </script>
   </body>
 </html>
