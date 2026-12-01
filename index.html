@@ -759,6 +759,7 @@
             <span class="stat">도쿄 맛집 <b>69곳</b> · 12개 지역</span>
             <span class="stat">요코하마 맛집 <b>20곳</b> · 6개 지역</span>
             <span class="stat">큐슈 맛집 <b>30곳</b> · 후쿠오카 중심 8개 지역</span>
+            <span class="stat">교토 맛집 <b>31곳</b> · 1/14 동선 중심 8개 지역</span>
           </div>
         </div>
         <figure>
@@ -772,7 +773,7 @@
         <div class="auth-main">
           <div class="auth-info">
             <strong id="authTitle">로그인하면 전체 쇼핑리스트를 볼 수 있어요</strong>
-            <span id="authDesc">돈키호테 150개 · 편의점 78개 전체 목록과 검색·담기·삭제 기능은 로그인 후 이용할 수 있어요. 로그인하면 내 목록이 구글 계정에 따로 저장돼 다른 기기에서도 이어서 볼 수 있어요. 오사카 맛집 59곳·도쿄 맛집 69곳·요코하마 맛집 20곳·큐슈 맛집 30곳 탭도 함께 볼 수 있어요.</span>
+            <span id="authDesc">돈키호테 150개 · 편의점 78개 전체 목록과 검색·담기·삭제 기능은 로그인 후 이용할 수 있어요. 로그인하면 내 목록이 구글 계정에 따로 저장돼 다른 기기에서도 이어서 볼 수 있어요. 오사카 맛집 59곳·도쿄 맛집 69곳·요코하마 맛집 20곳·큐슈 맛집 30곳·교토 맛집 31곳 탭도 함께 볼 수 있어요.</span>
           </div>
           <div class="auth-actions">
             <div id="authLoggedOutActions">
@@ -922,6 +923,17 @@
             </div>
             <button class="btn primary home-go" type="button" data-viewtab="food" data-foodcity="kyushu">맛집 보러 가기</button>
           </article>
+          <article class="home-entry">
+            <p class="hk">교토 맛집</p>
+            <h2>강력추천 맛집 <span>31곳</span></h2>
+            <p class="hd">2027-01-14 교토 일정 동선(후시미이나리→청수사→기온→니시키시장→가와라마치)을 중심으로, 풍자 또간집 교토편과 교토 TOP 5 영상에서 강하게 추천된 곳을 모았어요. 일정표 저녁 후보 하나타누키 가와라마치점도 들어 있어요.</p>
+            <div class="home-chips">
+              <span class="stat">지역 <b>8개 권역</b></span>
+              <span class="stat">1/14 동선 안 <b>25곳</b></span>
+              <span class="stat">담은 곳 <b id="homeFoodPickedNKT">0곳</b></span>
+            </div>
+            <button class="btn primary home-go" type="button" data-viewtab="food" data-foodcity="kyoto">맛집 보러 가기</button>
+          </article>
         </div>
 
         <div class="home-mine" aria-label="내 현황 요약">
@@ -941,6 +953,7 @@
             <h3>최신 정보</h3>
             <p class="t10note">목록에 새로 더해지거나 바뀐 내용이에요.</p>
             <ul class="home-news">
+              <li><span class="nd">2026.12.1</span><span><b>교토 맛집 31곳 추가</b> — 2027-01-14 교토 일정 동선을 중심으로 강력추천만 모았어요. 일정표 저녁 후보 하나타누키 가와라마치점도 넣었고, 목요일(1/14) 휴무라 당일 못 가는 5곳은 카드에 표시했어요. 실제 가게 사진을 확인하지 못해 사진 없이 넣었어요.</span></li>
               <li><span class="nd">2026.12.1</span><span><b>요코하마·큐슈 맛집 사진 추가</b> — 요코하마 20곳·큐슈 30곳 모두 실제 가게와 대표 메뉴 사진을 확인해 넣었어요. 오사카·도쿄처럼 카드와 상세에서 사진을 볼 수 있어요.</span></li>
               <li><span class="nd">2026.12.1</span><span><b>요코하마 맛집 20곳·큐슈 맛집 30곳 추가</b> — 요코하마는 라멘 성지순례·중화거리 중심으로, 큐슈는 후쿠오카 중심으로 강력추천만 모았어요. 맛집 탭에서 오사카·도쿄와 번갈아 볼 수 있어요. 가격을 확인하지 못한 곳은 ‘가격 미확인’으로 표시했어요.</span></li>
               <li><span class="nd">2026.12.1</span><span><b>SNS 핫템·핫플 확장</b> — 인스타그램·틱톡에서 화제가 된 제품 13개와 오사카 맛집 7곳·도쿄 맛집 9곳(아사쿠사 실크 푸딩 포함)을 더했어요. 이미 있던 제품 8개·맛집 12곳에도 SNS 출처를 링크로 붙였어요.</span></li>
@@ -1009,6 +1022,20 @@
           </div>
           <div class="home-chips" id="homeAreaStatsK" style="margin-top:14px"></div>
           <div id="homeRegionListsK"></div>
+        </div>
+
+        <div class="home-card">
+          <div class="picked-head">
+            <div>
+              <h2>교토 지역별 맛집 <span>TOP 10</span></h2>
+              <p>교토 맛집 31곳을 후시미이나리·기요미즈·기온·니시키시장·가와라마치 등 8개 지역으로 나눠 보여줘요. 순서는 배지(또간집 1등·미슐랭·원조 등)를 먼저 두고, 그다음 근거 영상·자료 수로 정했어요. 누르면 맛집 탭에서 그 가게 상세가 열려요.</p>
+            </div>
+            <div class="picked-actions">
+              <button class="btn primary" type="button" data-viewtab="food" data-foodcity="kyoto">교토 맛집 전체 보기</button>
+            </div>
+          </div>
+          <div class="home-chips" id="homeAreaStatsKT" style="margin-top:14px"></div>
+          <div id="homeRegionListsKT"></div>
         </div>
       </section>
 
@@ -1274,6 +1301,7 @@
             <button class="citytab" type="button" id="cityTabTokyo" aria-pressed="false">도쿄<small>강력추천 69곳 · 12개 지역</small></button>
             <button class="citytab" type="button" id="cityTabYoko" aria-pressed="false">요코하마<small>강력추천 20곳 · 6개 지역</small></button>
             <button class="citytab" type="button" id="cityTabKyushu" aria-pressed="false">큐슈<small>강력추천 30곳 · 후쿠오카 중심 8개 지역</small></button>
+            <button class="citytab" type="button" id="cityTabKyoto" aria-pressed="false">교토<small>강력추천 31곳 · 1/14 동선 중심 8개 지역</small></button>
           </div>
           <div class="picked-head">
             <div>
@@ -1462,6 +1490,39 @@
             <tr><td>하카타 모츠나베 마에다야 하카타점</td><td>유튜브 1건 근거에 가격 미확인이라 반복 추천 근거가 부족해 제외 (후보)</td></tr>
             <tr><td>멘찬코테이 텐진점</td><td>단일 블로그 근거만 확인돼 제외 (후보)</td></tr>
             <tr><td>사가규 레스토랑 키라 본점 등 사가 일체</td><td>강력 추천 근거를 찾지 못해 사가는 이번 목록에서 제외</td></tr>
+          </table>
+        </div>
+
+        <div class="food-card food-block" data-cityblock="kyoto" hidden>
+          <h2>근거 영상·자료</h2>
+          <p class="sub">이 목록의 추천은 아래 영상과 자료를 근거로 했어요. 가게 상세에서도 그 가게를 추천한 근거를 바로 볼 수 있어요.</p>
+          <div class="food-vids" id="foodVidsKT"></div>
+        </div>
+
+        <div class="food-card food-block" data-cityblock="kyoto" hidden>
+          <h2>가기 전에 확인할 것</h2>
+          <ul class="food-notes">
+            <li><b>가격은 2025~2026년 자료 기준</b>이에요. 확인하지 못한 7곳(네자메야, 이나후쿠(메뉴별), 분노스케차야, 미키케이란, 곤나몬자, 가이, 후미야)은 카드에 ‘가격 미확인’으로 표시했어요. 니시키시장 노점류는 2026년 추정치(200~500엔대)가 있지만 추정치라 가격으로 확정하지 않았습니다.</li>
+            <li><b>2027-01-14(목) 휴무라 못 가는 5곳</b> — 오쿠탄 기요미즈, 혼케 다이이치아사히, 멘야 유코, 기온 탄토, 야마모토 멘조는 목요일 휴무예요. 오멘 시조 폰토초점은 일부 목요일이 휴무라 공식 달력 확인이 필요합니다. 각 카드 주의사항에 적어 뒀어요.</li>
+            <li><b>식이 주의 (유제품·생선 회피)</b> — 생선 회피자에게 맞지 않는 곳: MUKU(가게가 ‘생선 추출물을 먹을 수 있는 사람만’ 받는다고 공식 명시), 멘야 이노이치·멘야 유코(해산물 다시), 츠쿠모 우동(이리코 다시), 미키케이란·히사고(가쓰오부시 육수), 도이카츠만(장어), 니신소바 마츠바(청어). 유제품 회피자는 츠지리·나카무라 토키치의 파르페와 하나타누키의 치즈 베타야키·갈릭버터라이스를 빼고 고르세요. 비교적 무난한 후보는 하이라이토(소스 없이), 오카베야·하시바·유도후 사가노(다시 확인), 텐동 마키노(채소 튀김 문의)예요.</li>
+            <li><b>5명 좌석</b> — 텐동 마키노는 2층이 4인 테이블이라 테이블 연결 문의가 필요하고, 멘야 이노이치는 16석뿐이라 5명 동석이 어려울 수 있어요. 하나타누키 가와라마치점은 총 52석(4인석 13탁)이지만 5명 동석이 공식 확인되지 않아 예약할 때 문의하세요.</li>
+            <li><b>가격이 갈린 곳</b> — 도이카츠만 히츠마부시(¥3,400~ / 다른 출처 ¥3,960~), 와구리 전문 사오리 몽블랑(¥2,860 / ¥3,080), 멘야 유코 하치쿠라멘(¥880 / ¥950~)은 출처마다 달라 카드에 함께 적었어요.</li>
+            <li><b>하나타누키 가와라마치점</b>은 체인점이라 원래 기준으로는 제외 대상이지만, 사용자 일정표(2027-01-14)에 저녁 후보로 적혀 있어 예외로 넣었어요. 카드에 ‘일정표 저녁 후보’로 표시했습니다.</li>
+            <li><b>사진은 넣지 않았어요</b> — 교토 31곳은 실제 가게 사진을 확인하지 못해 ‘사진 미확인’으로 표시돼요.</li>
+            <li><b>조사 방식</b> — 영상 본편을 전부 본 것이 아니라, 유튜브 설명란·2차 정리 블로그와 Trip.com·Travelcockpit·LIVE JAPAN 같은 가이드를 서로 대조해 골랐어요.</li>
+          </ul>
+          <p class="sub" style="margin:12px 0 0">수집: 한국 유튜브 강력추천 기준 (풍자 또간집 교토편·교토 전통 맛집 TOP 5 영상) + 가이드·공식 메뉴 교차 확인, 2026-12-01 조사. 여행일은 2027-01-14(목)이고 동선은 후시미이나리→청수사→산넨자카→기온→니시키시장→가와라마치 기준이에요. 가격·영업 정보는 조사 시점 기준이며 실제와 다를 수 있습니다.</p>
+        </div>
+
+        <div class="food-card food-block" data-cityblock="kyoto" hidden>
+          <h2>기준에 안 맞아 뺀 곳</h2>
+          <p class="sub">수집 기준(강력추천·반복 추천)에 맞지 않아 제외한 곳과 이유예요.</p>
+          <table class="food-excl">
+            <tr><td>차오차오 교자</td><td>Wanderlog에서 ‘유명한 체인’으로 명기돼 체인점 제외 기준에 해당</td></tr>
+            <tr><td>아라비카 교토 히가시야마</td><td>야사카탑 근처 인기 카페지만 복수 점포 체인이라 제외</td></tr>
+            <tr><td>기온 마타요시·스시 마츠모토·미시마테이 등</td><td>고가·예약제이고 단일 출처 근거라 제외</td></tr>
+            <tr><td>프레시 피쉬 키무라·하모텐 (니시키시장)</td><td>생선 전문이라 이번 일행의 식이 조건(생선 회피)과 맞지 않아 제외</td></tr>
+            <tr><td>하나타누키 가와라마치점</td><td>체인점이라 원래는 제외 대상이지만, 일정표 저녁 후보라 예외로 목록에 포함했어요 (카드에 ‘일정표 저녁 후보’ 표시)</td></tr>
           </table>
         </div>
       </section>
@@ -11148,12 +11209,13 @@
       var foodN = hasFood ? Object.keys(foodPicked).length : 0;
       var hf = document.getElementById("homeFoodN"); if (hf) hf.innerHTML = foodN + "<small>곳</small>";
       function pickedN(prefix){ return hasFood ? Object.keys(foodPicked).filter(function(id){ return id.indexOf(prefix) === 0; }).length : 0; }
-      var tokyoFoodN = pickedN("tokyo-"), yokoFoodN = pickedN("yoko-"), kyushuFoodN = pickedN("kyushu-");
-      var osakaFoodN = foodN - tokyoFoodN - yokoFoodN - kyushuFoodN;
+      var tokyoFoodN = pickedN("tokyo-"), yokoFoodN = pickedN("yoko-"), kyushuFoodN = pickedN("kyushu-"), kyotoFoodN = pickedN("kyoto-");
+      var osakaFoodN = foodN - tokyoFoodN - yokoFoodN - kyushuFoodN - kyotoFoodN;
       var hfp = document.getElementById("homeFoodPickedN"); if (hfp) hfp.textContent = osakaFoodN + "곳";
       var hft = document.getElementById("homeFoodPickedNT"); if (hft) hft.textContent = tokyoFoodN + "곳";
       var hfy = document.getElementById("homeFoodPickedNY"); if (hfy) hfy.textContent = yokoFoodN + "곳";
       var hfk = document.getElementById("homeFoodPickedNK"); if (hfk) hfk.textContent = kyushuFoodN + "곳";
+      var hfkt = document.getElementById("homeFoodPickedNKT"); if (hfkt) hfkt.textContent = kyotoFoodN + "곳";
       var t10 = document.getElementById("homeTop10");
       if (t10) {
         var alive = TOP10.filter(function(p){ return !deleted[p.id]; });
@@ -11181,6 +11243,7 @@
         if (typeof TOKYO !== "undefined") renderRegionTop(TOKYO, ["신주쿠", "시부야", "긴자", "아사쿠사", "우에노", "이케부쿠로", "롯폰기·아자부", "하라주쿠", "도쿄역·니혼바시", "신바시", "아키하바라", "그 외 도쿄"], "homeAreaStatsT", "homeRegionListsT");
         if (typeof YOKOHAMA !== "undefined") renderRegionTop(YOKOHAMA, ["요코하마역 일대", "신요코하마", "중화거리", "간나이·이세자키초", "미나토미라이·바샤미치", "모토마치·야마테"], "homeAreaStatsY", "homeRegionListsY");
         if (typeof KYUSHU !== "undefined") renderRegionTop(KYUSHU, ["하카타", "텐진·다이묘", "나카스·야타이", "오호리공원", "구마모토", "가고시마", "나가사키", "벳푸·유후인"], "homeAreaStatsK", "homeRegionListsK");
+        if (typeof KYOTO !== "undefined") renderRegionTop(KYOTO, ["후시미이나리", "기요미즈·산넨자카", "기온", "니시키시장", "가와라마치·폰토초", "교토역", "아라시야마", "동선 외"], "homeAreaStatsKT", "homeRegionListsKT");
       }
     }
     function setView(v){
@@ -11743,6 +11806,55 @@
     var KYUSHU_AREAS = ["전체", "하카타", "텐진·다이묘", "나카스·야타이", "오호리공원", "구마모토", "가고시마", "나가사키", "벳푸·유후인"];
     var KYUSHU_CATS = ["전체", "라멘", "모츠나베·미즈타키", "우동", "스시·해산물", "고기·돈카츠", "덴푸라·교자", "명란", "야타이", "카페·디저트", "중화요리"];
     var KYUSHU_MAP_SUF = { "하카타": "福岡", "텐진·다이묘": "福岡", "나카스·야타이": "福岡", "오호리공원": "福岡", "구마모토": "熊本", "가고시마": "鹿児島", "나가사키": "長崎", "벳푸·유후인": "大分" };
+    // ---- 교토 맛집 (2026-12-01 조사, 2027-01-14 동선 중심 · 한국 유튜브 강력추천 + 가이드 교차 확인) ----
+    var KYOTO_VIDEOS = {
+      KT1:{ch:"YouTube · 교토 전통 맛집 TOP 5", t:"교토 전통 맛집 TOP 5 영상", url:"https://www.youtube.com/watch?v=MZ6vxCd5XAI", d:"MUKU·텐동 마키노·오카베야·츠쿠모 우동·도이카츠만 소개 · 본편 전수 시청이 아닌 설명란·2차 정리로 확인"},
+      KT2:{ch:"풍자 또간집 정리", t:"또간집 교토편 — 풍자가 사랑한 일본 교토 핵심 맛집", url:"https://hajungood.com/%eb%98%90%ea%b0%84%ec%a7%91-%ea%b5%90%ed%86%a0%ed%8e%b8-%ed%92%8d%ec%9e%90%ea%b0%80-%ec%82%ac%eb%9e%91%ed%95%9c-%ec%9d%bc%eb%b3%b8-%ea%b5%90%ed%86%a0-%ed%95%b5%ec%8b%ac-%eb%a7%9b%ec%a7%91-4/", d:"오아가리·사오리·하이라이토·멘야 유코 소개 · 원영상 2025-06-13, 블로그 2차 정리로 확인 (가격·시간은 2025-06 기준)"},
+      KT3:{ch:"맛집스 (matjibs)", t:"또간집 EP.78 교토 맛집 정리", url:"https://matjibs.com/ddoganjib-ep78-kyoto-restaurants/", d:"또간집 최종 1등은 멘야 유코(하치쿠라멘)"},
+      KT4:{ch:"Trip.com", t:"교토 맛집 가이드 — 꼭 가봐야 할 15곳", url:"https://kr.trip.com/blog/kyoto-food-guide/", d:"오카베야·분노스케차야·하시바·나카무라 토키치 등 · 2026-09-15 업데이트"},
+      KT5:{ch:"트래블콕핏", t:"교토 맛집·음식 가이드 34곳", url:"https://travelcockpit.kr/course/kyoto/food", d:"히사고·마츠바·이노이치·오멘·텐동 마키노 등 · 2026-11 기준"},
+      KT6:{ch:"LIVE JAPAN", t:"기요미즈데라 주변 명물 먹거리 5곳", url:"https://livejapan.com/ko/in-kansai/in-pref-kyoto/in-gion_kawaramachi_kiyomizu-dera-temple/article-a2000501/", d:"우메조노·분노스케차야 소개 · 2026-10-15 업데이트"},
+      KT7:{ch:"Honto Japan", t:"교토 유도후 가이드", url:"https://hontojapan.com/yudofu-kyoto/", d:"오카베야·유도후 사가노 가격·영업 (공식 사이트 기준, 2026-10-01 확인)"},
+      KT8:{ch:"JapanByJapanese", t:"교토역 주변 음식 가이드", url:"https://japanbyjapanese.com/japan/kyoto/kyoto-station/food/", d:"혼케 다이이치아사히 가격·영업 (2026-10-20 공식 확인)"},
+      KT9:{ch:"JapanByJapanese", t:"아라시야마 음식 가이드", url:"https://japanbyjapanese.com/japan/kyoto/arashiyama/food/", d:"유도후 사가노·아라시야마 요시무라 (2026-10-20 공식 확인)"},
+      KT10:{ch:"니시키시장 공식", t:"니시키시장 상점 안내", url:"https://www.nishikimarket.com/shops/", d:"미키케이란·곤나몬자·후미야 영업 정보"}
+    };
+    var KYOTO = [
+      {n:1, name:"네자메야", jp:"祢ざめ家", kind:"이나리 스시·우동", cat:"시장·노점", area:"후시미이나리", areaG:"후시미이나리", station:"JR 이나리역 도보 약 2분", addr:"교토시 후시미구 후카쿠사 이나리온마에초 82", price:"가격 미확인", priceSub:"이나리 스시 4개 ¥600이라는 안내가 있으나 게시일을 알 수 없어 가격으로 확정하지 않았어요", menu:"이나리 스시, 우동", why:"1540년 창업한 후시미이나리의 노포예요. 참배길에서 이나리 스시와 우동으로 여러 가이드에 반복 소개돼요.", badge:"1540년 창업", warn:"10:00~16:00, 재료가 떨어지면 일찍 닫아요. 부정기 휴무예요. 유부·두부 중심 메뉴지만 5명 좌석은 확인되지 않았어요.", srcs:[{t:"JAL OnTrip — 네자메야 소개", u:"https://ontrip.jal.co.jp/kansai-nanki/17578755/p6"},{t:"Cheku — 후시미이나리 현지인 맛집", u:"https://cheku.co/blogs/japan-travel-tips/where-do-locals-eat-in-fushimi-inari"}]},
+      {n:2, name:"이나후쿠", jp:"お食事処 稲福", kind:"우동·이나리 스시", cat:"우동·소바", area:"후시미이나리", areaG:"후시미이나리", station:"JR 이나리역 도보 3분 (블로그는 7분으로 표기)", addr:"교토시 후시미구 후카쿠사 카이도초 2-4", price:"가격 미확인", priceSub:"메뉴별 가격은 미확인 · 가격대 ¥1,000~1,999 (타베로그)", menu:"우동, 이나리 스시", why:"일본 현지인이 추천하는 후시미이나리의 노포 식당이에요. 다다미 자리와 2층이 있어 가족 식사에 무난해요.", warn:"9:00~17:00 (블로그는 16:30으로 표기해 출처마다 달라요), 화요일 휴무라 1/14(목)은 영업해요. 다시(육수) 성분은 확인이 필요하고, 고등어 스시는 생선 회피자는 빼고 주문하세요.", srcs:[{t:"타베로그 — 이나후쿠 (가격대·영업)", u:"https://tabelog.com/kr/kyoto/A2601/A260601/26006258/"},{t:"한국 블로그 — 이나후쿠 방문기 (2025-01-09)", u:"https://osaka-biyori.tistory.com/20"}]},
+      {n:3, name:"기요미즈 준세이 오카베야", jp:"清水順正 おかべ家", kind:"유도후·유바", cat:"유도후·유바", area:"기요미즈", areaG:"기요미즈·산넨자카", station:"게이한 기요미즈고조역 도보 25분", addr:"교토시 히가시야마구 기요미즈 2-239", price:"¥2,500~", priceSub:"유도후 후지 ¥2,500 · 유바 후지 ¥2,750 (2026-10-01 공식 확인 · 2026-05-01 가격 개정 공지 있음)", menu:"유도후 세트, 유바 세트", why:"기요미즈데라 가는 길의 유도후·유바 전문점이에요. 교토 TOP 5 영상과 Trip.com 교토 맛집 15곳, 유도후 가이드에 함께 오른 곳이에요.", vids:["KT1","KT4","KT7"], warn:"10:30~16:00 (라스트오더 15:00), 부정기 휴무예요. 두부·채소 중심이라 비교적 무난하지만 다시 성분은 확인하세요."},
+      {n:4, name:"오쿠탄 기요미즈", jp:"総本家 ゆどうふ 奥丹清水", kind:"유도후", cat:"유도후·유바", area:"기요미즈", areaG:"기요미즈·산넨자카", station:"기요미즈데라 도보 약 7분", addr:"교토시 히가시야마구 기요미즈 3-340", price:"¥4,400~", priceSub:"오키마리 ¥4,400 · 무카시도후 ¥5,500 (2025-10-01 개정 가격)", menu:"유도후 오키마리, 무카시도후", why:"1635년 창업, 유도후의 원조로 꼽히는 집이에요. 여러 가이드에서 기요미즈 유도후의 대표로 소개돼요.", badge:"유도후 원조 · 1635년 창업", warn:"목요일 휴무라 2027-01-14(목) 일정에는 이용할 수 없어요. 평일 11:00~16:30, 주말은 ~17:30이고 예약은 1개월 전부터 받아요.", srcs:[{t:"Tabi Note — 교토 유도후 가이드 (오쿠탄 가격·휴무)", u:"https://tabi-note-jp.pages.dev/en/kyoto/kyoto-yudofu-guide/"},{t:"타비카도 — 교토 맛집 완전 가이드 (목요일 휴무 정리)", u:"https://tabikado.com/ko/kyoto/kyoto-food-guide/"}]},
+      {n:5, name:"우메조노 기요미즈점", jp:"梅園 清水店", kind:"미타라시 당고", cat:"카페·디저트", area:"산넨자카", areaG:"기요미즈·산넨자카", station:"산넨자카", addr:"교토시 히가시야마구 기요미즈 산넨자카 339-1", price:"¥1,100", priceSub:"미타라시 당고 말차 세트 기준 (LIVE JAPAN 2026-10-15)", menu:"미타라시 당고, 말차 세트", why:"가마니(포대) 모양 미타라시 당고로 유명한 산넨자카의 찻집이에요. LIVE JAPAN 기요미즈 명물 소개와 Trip.com 목록에 올랐어요.", vids:["KT6","KT4"], warn:"영업시간은 확인되지 않았어요. 메뉴에 유제품이 들어가는지는 확인하고 주문하세요."},
+      {n:6, name:"분노스케차야 기요미즈점", jp:"文の助茶屋 清水店", kind:"와라비모치", cat:"카페·디저트", area:"산넨자카", areaG:"기요미즈·산넨자카", station:"산넨자카 미술관 옆", addr:"주소 미확인 (산넨자카 미술관 옆)", price:"가격 미확인", menu:"와라비모치", why:"산넨자카 미술관 옆 와라비모치 전문 찻집이에요. LIVE JAPAN과 Trip.com 기요미즈 먹거리 소개에 함께 올랐어요.", vids:["KT6","KT4"], warn:"가격·영업시간이 확인되지 않았어요. 아이스크림 메뉴는 유제품이라 유제품 회피자는 빼고 고르세요. 주소는 출처마다 다르게 적혀 있어(쿄아미 주소와 충돌) 방문 전 지도로 확인하세요."},
+      {n:7, name:"히사고", jp:"ひさご", kind:"오야코동·소바", cat:"우동·소바", area:"기온·기요미즈", areaG:"기요미즈·산넨자카", station:"기온·기요미즈데라 인근", addr:"교토시 히가시야마구 시모카와라초 484", price:"¥1,200~1,600대", priceSub:"오야코동·니신소바 기준 (2026-11 가이드 · 2023년 후기에는 오야코동 ¥1,060)", menu:"오야코동, 니신소바", why:"1930년 문을 연 오야코동·소바 노포예요. 기요미즈와 기온 사이 동선에 있어 함께 들르기 좋아요.", vids:["KT5"], warn:"11:30~16:00 (라스트오더 15:30), 휴무는 확인되지 않았어요. 육수에 고등어 가쓰오부시와 다시마를 써서 생선 회피자는 주문 전에 확인이 필요해요.", srcs:[{t:"Lavie Taste — 히사고 (가격·영업)", u:"https://www.lavietaste.com/en/restaurant/46227"}]},
+      {n:8, name:"도이카츠만 기온 야사카점", jp:"炭焼鰻 土井活鰻 祇園八坂店", kind:"장어·히츠마부시", cat:"덮밥·텐동", area:"기온", areaG:"기온", station:"기온시조역 도보 7분 (블로그는 11분)", addr:"교토시 히가시야마구 기요이초 492-3", price:"¥3,400~", priceSub:"히츠마부시 ¥3,400 / ¥4,600 / ¥5,700 (2025) · 다른 출처는 ¥3,960 / ¥5,610 / ¥8,250으로 표기가 달라요", menu:"히츠마부시", why:"숯불에 구운 장어 히츠마부시를 내는 기온의 장어 전문점이에요. 교토 TOP 5 영상에 올랐어요.", vids:["KT1"], warn:"장어 자체가 생선이라 생선 회피자에게는 맞지 않아요. 11:30~15:30 / 17:00~20:30, 부정기 휴무, 예약은 받지 않아요.", srcs:[{t:"한국 블로그 — 도이카츠만 히츠마부시 후기·가격 (2025)", u:"https://greatguy39.tistory.com/entry/%F0%9F%8D%B1-%EA%B5%90%ED%86%A0-%EA%B8%B0%EC%98%A8-%EA%B1%B0%EB%A6%AC-%EC%9E%A5%EC%96%B4%EB%8D%AE%EB%B0%A5-%EC%B0%90%EB%A7%9B%EC%A7%91-%EB%8F%84%EC%9D%B4%EC%B9%B4%EC%B8%A0%EB%A7%8C-%ED%9E%88%EC%B8%A0%EB%A7%88%EB%B6%80%EC%8B%9C-%EC%86%94%EC%A7%81-%ED%9B%84%EA%B8%B0-%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EB%A8%B9%EB%8A%94-%EB%B2%95"}]},
+      {n:9, name:"오아가리 기온점", jp:"肉の隠れ家 おあがり 祇園店", kind:"와규 화산 덮밥", cat:"덮밥·텐동", area:"기온", areaG:"기온", station:"기온시조역 도보 7분", addr:"교토시 히가시야마구 기온마치 기타가와 347-9", price:"¥4,620", priceSub:"와규화산 ¥2,640 + 우니 토핑 ¥1,980 (또간집 2025-06-15)", menu:"와규 화산 덮밥", why:"풍자 또간집 교토편의 첫 번째 집이에요. 밥 위에 와규를 화산처럼 쌓아 올린 덮밥으로 소개됐어요.", vids:["KT2"], warn:"11:30~15:00 / 17:30~21:00 (블로그 표기), 휴무는 확인되지 않았어요. 예약이 가능해요. 소스에 건어물이 들어갈 수 있어 생선 회피자는 확인하고 주문하세요. 같은 이름의 다른 점포도 있어요."},
+      {n:10, name:"니신소바 마츠바 본점", jp:"総本家 にしんそば 松葉 本店", kind:"니신소바", cat:"우동·소바", area:"기온시조", areaG:"기온", station:"기온시조역 도보 2분", addr:"주소 미확인 (미나미자 극장 앞)", price:"약 ¥1,600~1,900", priceSub:"니신소바 기준 (2026)", menu:"니신소바", why:"1882년 창업, 청어를 통째로 올린 니신소바의 원조격 집이에요. 기온시조역 앞 미나미자 극장 앞에 있어요.", badge:"니신소바 원조 · 1882년", vids:["KT5"], warn:"청어가 통째로 올라가는 소바라 생선 회피자에게는 맞지 않아요. 최근 기준 수요일 휴무이고, 영업시간·상세 주소는 확인되지 않았어요.", srcs:[{t:"Japan Trove — 니신소바와 마츠바", u:"https://japantrove.com/nishin-soba-kyotos-herring-topped-noodle-and-where-to-try-it/"}]},
+      {n:11, name:"고다이지 하시바", jp:"高台寺 羽柴", kind:"생유바 요리", cat:"유도후·유바", area:"기온·고다이지", areaG:"기온", station:"기온시조역 도보 15분", addr:"교토시 히가시야마구 시모카와라초 530", price:"¥3,300", priceSub:"생유바 요리 기준", menu:"자가제 교토 생유바 요리", why:"고다이지 아래에서 자가제 생유바 요리를 내는 집이에요. Trip.com 교토 맛집 15곳에 올랐어요.", vids:["KT4"], warn:"11:00~15:00 / 17:00~20:00, 부정기 휴무예요. 유바·두부 중심이지만 다시 성분은 확인하세요.", srcs:[{t:"구루나비 — 고다이지 하시바 (유바 코스·영업)", u:"https://gurunavi.com/ko/ka9p800/rst/"}]},
+      {n:12, name:"사료 츠지리 기온 본점", jp:"茶寮都路里 祇園本店", kind:"말차 파르페", cat:"카페·디저트", area:"기온", areaG:"기온", station:"기온시조역 6번 출구 도보 3분", addr:"주소 미확인 (기온 본점)", price:"¥1,850", priceSub:"특선 츠지리 파르페 · 츠지리 파르페 ¥1,650 (공식 메뉴 2026-10-27 확인)", menu:"특선 츠지리 파르페, 말차 파르페", why:"기온 본점의 말차 파르페 전문점이에요. 기온 말차 디저트의 대표로 꼽혀요.", extra:"기온 말차 대표점", warn:"10:30~20:30 (라스트오더 19:30), 부정기 휴무, 예약 불가예요. 파르페에는 유제품이 들어가 유제품 회피자는 다른 메뉴를 고르세요.", srcs:[{t:"japan-japan — 츠지리 기온 본점 메뉴 (공식 메뉴 2026-10-27 확인)", u:"https://japan-japan.com/ko/matcha-cafes-kyoto-ko/"}]},
+      {n:13, name:"미키케이란", jp:"三木鶏卵", kind:"다시마키", cat:"시장·노점", area:"니시키시장 동쪽", areaG:"니시키시장", station:"니시키시장", addr:"니시키시장 내 (상세 주소 미확인)", price:"가격 미확인", menu:"다시마키 (계란말이)", why:"니시키시장의 다시마키(계란말이) 전문점이에요. 시장 공식 상점 안내와 여러 가이드에 올랐어요.", vids:["KT10"], warn:"9:00~17:00 (공식 안내는 9:00~18:00으로 표기가 달라요), 연초를 빼면 무휴예요. 육수가 다시마+가쓰오부시라 생선 회피자에게는 맞지 않아요.", srcs:[{t:"니시키시장 가이드 — 미키케이란 육수·영업 (2026-10-15)", u:"https://www.momentum-tk.com/2026/10/kyoto-nishiki-market-guide.html"}]},
+      {n:14, name:"곤나몬자", jp:"こんなもんじゃ", kind:"두유 도넛·소프트", cat:"카페·디저트", area:"니시키시장 서쪽", areaG:"니시키시장", station:"니시키시장", addr:"니시키시장 내 (상세 주소 미확인)", price:"가격 미확인", menu:"두유 도넛, 두유 소프트아이스크림", why:"두유로 만든 도넛과 소프트아이스크림으로 유명한 니시키시장 서쪽의 가게예요. 시장 공식 안내에 올라 있어요.", vids:["KT10"], warn:"10:00~18:00, 부정기 휴무예요. 두유 기반이지만 반죽에 유제품이 들어가는지는 확인되지 않았어요."},
+      {n:15, name:"가이 (KAI)", jp:"櫂", kind:"다코타마고", cat:"시장·노점", area:"니시키시장", areaG:"니시키시장", station:"니시키시장", addr:"니시키시장 내 (상세 주소 미확인)", price:"가격 미확인", menu:"다코타마고 (문어알 꼬치)", why:"문어 머리에 메추리알을 넣은 다코타마고가 니시키시장의 상징 같은 메뉴로 꼽히는 가게예요. 여러 가이드에서 반복 소개돼요.", extra:"니시키시장 상징 메뉴 · 복수 가이드", warn:"10:00~18:00, 부정기 휴무예요. 문어·해산물 메뉴라 생선·해산물 회피자에게는 맞지 않아요.", srcs:[{t:"Japan Activity — 교토 스트리트푸드 가이드 (KAI 다코타마고)", u:"https://japanactivity.com/kyoto-street-food-guide"}]},
+      {n:16, name:"후미야", jp:"富美家", kind:"우동·소바", cat:"우동·소바", area:"니시키시장 동쪽", areaG:"니시키시장", station:"니시키시장", addr:"니시키시장 내 (상세 주소 미확인)", price:"가격 미확인", menu:"우동, 소바", why:"1946년 창업한 니시키시장의 우동·소바 노포예요. 시장 공식 안내와 Trip.com 니시키 가이드에 올랐어요.", vids:["KT10","KT4"], warn:"공식 안내는 11:00~16:30인데 Trip.com은 11:00~17:30·월~수 휴무로 적어 표기가 달라요. 다시 성분은 확인하고 주문하세요."},
+      {n:17, name:"텐동 마키노 교토데라마치점", jp:"天丼まきの 京都寺町店", kind:"텐동", cat:"덮밥·텐동", area:"데라마치·가와라마치", areaG:"가와라마치·폰토초", station:"가와라마치역 9번 출구 도보 4분", addr:"교토시 나카교구 나카스지초 481-3", price:"약 ¥1,400~1,800", priceSub:"에비·붕장어 텐동 기준 (2026-11 가이드)", menu:"에비 텐동, 붕장어 텐동", why:"교토 TOP 5 영상에 오른 텐동 전문점이에요. 한국 블로그에서도 데라마치 텐동으로 반복 추천돼요.", vids:["KT1","KT5"], warn:"평일 11:00~15:30 / 17:00~21:00, 예약 불가, 웨이팅이 필수예요. 2층이 4인 테이블이라 5명은 테이블 연결이 되는지 문의하세요. 생선 회피자는 채소 튀김 메뉴가 있는지 확인하세요.", srcs:[{t:"타베로그 — 텐동 마키노 교토데라마치점 (주소·좌석)", u:"https://tabelog.com/en/kyoto/A2601/A260202/26028159/dtlrvwlst/?lc=0&rvw_part=all&sby=&smp=1&srt=&use_type=1"}]},
+      {n:18, name:"멘야 이노이치", jp:"麺屋 猪一", kind:"다시 라멘", cat:"라멘", area:"시조가와라마치", areaG:"가와라마치·폰토초", station:"가와라마치역 도보 3분", addr:"교토시 시모교구 에비스노초 542", price:"¥1,550~", priceSub:"백간장 차슈 라멘+반숙란 ¥1,550 · 흑간장 와규 ¥1,950 · 슈마이 ¥550 (2025-10)", menu:"백간장 다시 라멘, 흑간장 와규 라멘, 슈마이", why:"미슐랭 빕구르망에 9년 연속 오른 다시 라멘집이에요. 백간장·흑간장 두 가지 다시 라멘으로 유명해요.", badge:"미슐랭 빕구르망 9년 연속", vids:["KT5"], warn:"다시(육수)가 해산물 100%라 생선 회피자에게는 맞지 않아요. 11:00~14:30 / 17:30~21:00, 부정기 휴무, 번호표를 받아요. 16석뿐이라 5명이 함께 앉기 어려울 수 있고, 현금은 안 되고 캐시리스 결제만 돼요. 분점이 있어요.", srcs:[{t:"한국 블로그 — 멘야 이노이치 정리 (2025-10)", u:"https://whysocurious.me/kyoto-menya-inoichi/"}]},
+      {n:19, name:"오멘 시조 폰토초점", jp:"おめん 四条先斗町店", kind:"츠케우동", cat:"우동·소바", area:"폰토초", areaG:"가와라마치·폰토초", station:"폰토초 남쪽 입구 인근", addr:"교토시 나카교구 하시모토초 171-3 (일부 자료는 171-2로 표기)", price:"¥1,580~", priceSub:"오멘 우동 ¥1,580 · 프리미엄 세트 ¥3,340 (2026-11-11 확인)", menu:"오멘 우동 (츠케우동)", why:"교토식 츠케우동의 대표로 꼽히는 집이에요. 폰토초 남쪽 입구 근처에 있어요.", vids:["KT5"], warn:"11:00~16:00 / 17:00~21:00. 일부 목요일이 휴무라 2027-01-14(목) 영업 여부는 공식 달력으로 확인이 필요해요. 육수는 다시마+가쓰오부시라 생선 회피자는 채식 육수 버전(본점 기준 ¥1,720)이 있는지 문의하세요. 5명 좌석도 문의가 필요해요. 다른 점포도 있어요.", srcs:[{t:"Flanons — 오멘 시조 폰토초점 (가격·휴무, 2026-11-11 확인)", u:"https://flanons.com/p/omen-japan"}]},
+      {n:20, name:"기온 탄토", jp:"ぎおん 為治郎 祇園 たんと", kind:"오코노미야키", cat:"철판요리", area:"기온·시라카와", areaG:"가와라마치·폰토초", station:"기온시조역 도보 약 3분", addr:"주소 미확인 (기온 시라카와변)", price:"약 ¥1,400", priceSub:"소고기 오코노미야키 기준 (2026-11 가이드)", menu:"소고기 오코노미야키", why:"기온 시라카와변의 오코노미야키 전문점이에요. 교토 맛집 가이드에서 소고기 오코노미야키로 소개됐어요.", vids:["KT5"], warn:"목요일 휴무라 2027-01-14(목) 일정에는 이용할 수 없어요. 월~수·금 16:30~21:30, 주말은 점심 12:00~14:30 / 저녁 17:00~21:30이에요. 반죽에서 가쓰오 향이 난다는 후기가 있어 생선 회피자는 확인하세요. 상세 주소는 확인되지 않았어요."},
+      {n:21, name:"와구리 전문 사오리", jp:"和栗専門 紗織", kind:"밤 몽블랑", cat:"카페·디저트", area:"가와라마치·기야마치", areaG:"가와라마치·폰토초", station:"가와라마치역 도보 5분", addr:"교토시 시모교구 이즈미야초 170-1", price:"¥1,980~", priceSub:"츠무기 ¥1,980~ · ‘사’ ¥2,860 (트립어드바이저는 ¥3,080·1일 30식으로 표기가 달라요)", menu:"밤 몽블랑 (츠무기·사)", why:"풍자 또간집 교토편의 두 번째 집이에요. 1mm로 가늘게 짜내는 밤 몽블랑으로 유명해요.", badge:"1mm 몽블랑", vids:["KT2","KT5"], warn:"10:00~18:00 (라스트오더 17:30), 정리권은 아침 9시부터 나눠 줘요. 부정기 휴무예요. 1인 1디저트 주문이 원칙이고, 유제품이 들어갈 수 있어 회피자는 확인하세요.", srcs:[{t:"Lavie Taste — 와구리 전문 사오리 (가격·정리권)", u:"https://www.lavietaste.com/en/restaurant/1381"}]},
+      {n:22, name:"나카무라 토키치 교토역점", jp:"中村藤吉本店 京都店", kind:"말차 파르페", cat:"카페·디저트", area:"교토역", areaG:"교토역", station:"JR 교토역 이세탄 3층", addr:"JR 교토 이세탄 3층 (지번 미확인)", price:"¥2,181", priceSub:"마루토 파르페 기준 · 나마차 젤리 ¥1,801 (공식 메뉴 2026-10)", menu:"마루토 파르페, 나마차 젤리", why:"160년 된 우지 말차 노포의 교토역점이에요. JR 교토 이세탄 3층에 있어 이동 동선에 넣기 좋아요.", vids:["KT4"], warn:"카페 11:00~22:00 (라스트오더 21:00), 1월 1일 휴무예요. 키오스크로 대기 등록을 해요. 파르페에는 유제품이 들어가 유제품 회피자는 젤리 등 다른 메뉴를 고르세요. 다른 점포도 있어요.", srcs:[{t:"Holiplo — 나카무라 토키치 교토역점 (공식 메뉴 2026-10)", u:"https://holiplo.com/en/kyoto/p/nakamura-tokichi-kyoto-station"}]},
+      {n:23, name:"츠쿠모 우동 시오코지 본점", jp:"つくもうどん 塩小路本店", kind:"카레우동", cat:"우동·소바", area:"교토역", areaG:"교토역", station:"JR 교토역 지하 2층 직결", addr:"교토시 시모교구 히가시시오코지초 901, JR 교토역 구내 지하 2층", price:"¥980", priceSub:"카레우동 세트 기준 (2025-01경 블로그 · 가격대는 ~¥999)", menu:"카레우동 세트", why:"교토 TOP 5 영상에서 교토역 수제 카레우동으로 소개된 집이에요. JR 교토역 지하 2층에 바로 붙어 있어요.", vids:["KT1"], warn:"7:00~22:00 (라스트오더 21:30), 무휴예요. 다시에 이리코(멸치)를 써서 생선 회피자에게는 맞지 않아요. 35석이에요.", srcs:[{t:"타베로그 — 츠쿠모 우동 시오코지 본점 (좌석·영업)", u:"https://tabelog.com/kr/kyoto/A2601/A260101/26031063/dtlrvwlst/B487066895/"}]},
+      {n:24, name:"혼케 다이이치아사히 본점", jp:"本家 第一旭 本店", kind:"라멘", cat:"라멘", area:"교토역", areaG:"교토역", station:"JR 교토역 도보 4분", addr:"주소 미확인 (교토역 히가시시오코지 일대)", price:"¥980~", priceSub:"라멘 ¥980 · 특제 ¥1,230 (2026-10-20 공식 확인)", menu:"라멘, 특제 라멘", why:"1947년 창업한 교토 라멘의 대표 노포예요. 교토역에서 도보 4분이에요.", badge:"1947년 창업", vids:["KT5","KT8"], warn:"목요일 휴무라 2027-01-14(목) 일정에는 이용할 수 없어요. 6:00~25:00 영업, 31석이에요. 같은 그룹의 다른 점포도 있어요."},
+      {n:25, name:"유도후 사가노", jp:"湯豆腐 嵯峨野", kind:"유도후", cat:"유도후·유바", area:"아라시야마", areaG:"아라시야마", station:"JR 사가아라시야마역 도보 10분", addr:"주소 미확인 (덴류지 근처)", price:"¥4,400~", priceSub:"유도후 세트 ¥4,400 · 사가노 고젠 ¥6,600 (2026-10-20 공식 확인)", menu:"유도후 세트, 사가노 고젠", why:"아라시야마 유도후의 대표로 꼽히는 집이에요. 유도후 가이드에서 반복 소개돼요.", vids:["KT9","KT7"], warn:"11:00~17:30 (라스트오더 16:30), 부정기 휴무, 두부가 떨어지면 일찍 닫아요. 1/14 교토 시내 동선에서는 벗어난 곳이에요."},
+      {n:26, name:"아라시야마 요시무라", jp:"嵐山よしむら", kind:"수타 소바", cat:"우동·소바", area:"아라시야마", areaG:"아라시야마", station:"란덴 아라시야마역 도보 3분", addr:"주소 미확인 (도게츠교 북단)", price:"¥1,980~", priceSub:"아라시야마젠 ¥1,980 · 텐자루젠 ¥2,560 (2026-10-20 확인)", menu:"텐자루젠, 아라시야마젠", why:"도게츠교를 바라보며 먹는 수타 소바집이에요. 아라시야마 소바의 대표로 가이드에 반복 올라요.", vids:["KT5","KT9"], warn:"11:00~16:00 (주말 ~17:00), 1월 1일만 휴무, 예약 불가예요. 소바 츠유 성분은 확인하고 주문하세요. 1/14 동선에서는 벗어난 곳이에요."},
+      {n:27, name:"MUKU 아라시야마", jp:"出汁と米 MUKU Arashiyama", kind:"오반자이 코스", cat:"기타", area:"아라시야마", areaG:"아라시야마", station:"한큐 아라시야마역 도보 5분", addr:"교토시 우쿄구 나카오시타초 45, YADO ARASHIYAMA 1F", price:"¥4,000", priceSub:"제철 코스 기준 · 다시차즈케 +¥500 (2026년)", menu:"제철 오반자이 코스, 다시차즈케", why:"교토 TOP 5 영상의 첫 번째 집이에요. 다시(육수)와 밥을 내세운 제철 오반자이 코스를 내요.", vids:["KT1"], warn:"가게 공식 안내로 13세 미만은 들어갈 수 없고, 생선 추출물(어류 다시)을 먹을 수 있는 사람만 받는다고 명시돼 있어 생선 회피자에게는 맞지 않아요. 아침 7:30~10:45 / 점심 11:30~14:00, 저녁 영업은 없어요. 28석. 1/14 동선에서는 벗어난 곳이에요.", srcs:[{t:"타베로그 — MUKU 아라시야마 (코스·입장 조건)", u:"https://tabelog.com/en/kyoto/A2601/A260403/26038156/party/267596806/"},{t:"TRVLOGUE — MUKU 후기 (다시차즈케)", u:"https://www.trvlogue.com/ko/kyoto-arashiyama-muku-restaurant"}]},
+      {n:28, name:"멘야 유코", jp:"麺屋 優光", kind:"라멘", cat:"라멘", area:"가라스마오이케", areaG:"동선 외", station:"가라스마오이케역 도보 1분", addr:"교토시 나카교구 바노초 588", price:"¥880", priceSub:"하치쿠라멘 기준 (또간집 2025-06 · 다른 정리는 ¥950~로 표기가 달라요)", menu:"하치쿠라멘", why:"풍자 또간집 교토편 최종 1등이에요. 조개·해산물 베이스의 하치쿠라멘으로 소개됐어요.", badge:"또간집 최종 1등", vids:["KT2","KT3"], warn:"목요일 휴무라 2027-01-14(목) 일정에는 이용할 수 없어요. 11:00~15:00 / 17:30~22:00, 현금만, 웨이팅이 있어요. 해산물 베이스 육수라 생선 회피자에게는 맞지 않아요. 다른 점포도 있어요."},
+      {n:29, name:"하이라이토 햐쿠만벤점", jp:"ハイライト食堂 百万遍本店", kind:"치킨카츠 정식", cat:"고기", area:"햐쿠만벤", areaG:"동선 외", station:"모토다나카역 도보 9분", addr:"교토시 사쿄구 다나카 몬젠초 94 (우편번호 표기는 출처마다 달라요)", price:"¥1,610", priceSub:"점보 치킨카츠 정식 기준 (또간집 2025-06)", menu:"점보 치킨카츠 정식", why:"풍자 또간집 교토편의 세 번째 집이에요. 1960년 창업한 학생가 식당으로 점보 치킨카츠 정식이 유명해요.", vids:["KT2"], warn:"11:00~22:00, 일요일·공휴일 휴무라 1/14(목)은 영업해요. 닭고기 중심이라 소스를 빼면 식이 회피에 가장 무난한 편이에요. 치즈소스는 유제품이라 회피자는 빼세요. 5개 점포 중 이 카드는 햐쿠만벤 본점이에요. 1/14 동선에서는 벗어난 곳이에요."},
+      {n:30, name:"야마모토 멘조", jp:"山元麺蔵", kind:"수타 우동", cat:"우동·소바", area:"오카자키", areaG:"동선 외", station:"오카자키·헤이안신궁 인근", addr:"주소 미확인 (오카자키 미나미고쇼초 일대)", price:"¥1,250", priceSub:"야채·닭사사미 튀김 자루우동 각 ¥1,250 (2025-02)", menu:"야채 튀김 자루우동, 닭사사미 튀김 자루우동", why:"교토 1위 수타 우동으로 꼽히는 오카자키의 우동집이에요. 굵고 탄력 있는 면으로 가이드마다 올라요.", badge:"교토 수타 우동 1위", vids:["KT5"], warn:"목요일 정기휴무라 2027-01-14(목) 일정에는 이용할 수 없어요. 예약 필수예요 (온라인은 3일 전 자정부터, 당일 전화는 9~11시). 현금만 받아요. 평일 10:00~16:00, 주말 10:00~17:00. 1/14 동선에서는 벗어난 곳이에요.", srcs:[{t:"한국 블로그 — 야마모토 멘조 방문기 (2025-02-07, 예약·가격)", u:"https://eacotine93.tistory.com/entry/%EC%95%BC%EB%A7%88%EB%AA%A8%ED%86%A0-%EB%A9%98%EC%A1%B0%EC%9A%B0-%EC%95%BC%EC%82%AC%EC%9D%B4-%ED%85%90%EB%85%B8-%EC%9E%90%EB%A3%B0-%EC%9A%B0%EB%8F%99-%ED%86%B0%EB%A6%AC-%EC%82%AC%EC%82%AC%EB%AF%B8-%ED%85%90%EB%85%B8-%EC%9E%90%EB%A3%B0-%EC%9A%B0%EB%8F%99"}]},
+      {n:31, name:"하나타누키 가와라마치점", jp:"花たぬき 河原町店", kind:"오코노미야키·몬자 철판요리", cat:"철판요리", area:"가와라마치", areaG:"가와라마치·폰토초", station:"한큐 가와라마치역·게이한 산조역 각 도보 5분", addr:"교토시 나카교구 마츠가에초 456-6 YOGI빌딩 1F (신쿄고쿠도리 산조 아래)", price:"¥890~", priceSub:"특제 타누키야키 ¥1,490 · 돼지옥 ¥890 · 돼지 야키소바 ¥890 · 명란 몬자 ¥1,190 · 소고기 힘줄 교토파구이 ¥1,190 · 크리미 치즈 베타야키 ¥1,590 · 흑모 와규 서로인 150g ¥4,590 · 갈릭버터라이스 ¥890 · 저녁 예산 ¥2,001~3,000 (HotPepper 2026-11-15 갱신, 세금 포함)", menu:"특제 타누키야키, 몬자, 베타야키, 교토파구이", why:"사용자 일정표(2027-01-14 교토)에 저녁 후보로 적혀 있던 철판요리집이에요. 오코노미야키·몬자를 철판에서 구워 먹는 가와라마치의 가게로, 체인점이지만 일정표 후보라 따로 넣었어요. 전화 +81-75-241-1088.", badge:"일정표 저녁 후보", warn:"12:00~23:00 (요리 라스트오더 22:00, 음료 22:30), 무휴, 예약 가능해요 (HotPepper 2026-12-01 확인). 총 52석(4인석 13탁)이라 5명이 함께 앉는지는 어느 출처에도 명시돼 있지 않아요 — 8인 테이블 연결이 가능하다는 안내가 있어 예약할 때 문의하세요. 개실 표기는 출처마다 달라요 (HotPepper는 개실 없음, 타베로그는 2~4인 개실 3탁). 2026-10-01부터 서비스료 5%가 붙어요 (코스 제외). 타누키야키 토핑에 가쓰오부시·생계란이 올라가 생선 회피자는 가쓰오부시를 빼 달라고 요청하고 소스 성분도 확인하세요. 크리미 치즈 베타야키·갈릭버터라이스는 유제품이라 회피자는 빼고 고르세요. 채소만으로 된 메뉴도 있다는 안내가 있어요. 2027-01-14 예약 가능 여부는 아직 확인되지 않았어요 (HotPepper 달력이 2026-12월까지만 표시). 공식 사이트는 2026-12-01 확인 시 접속되지 않았어요.", srcs:[{t:"HotPepper — 하나타누키 가와라마치점 (2026-12-01 확인 · 메뉴·좌석)", u:"https://www.hotpepper.jp/strJ000746603/"},{t:"타베로그 — 하나타누키 가와라마치점 (메뉴·좌석·평점 3.09)", u:"http://tabelog.com/kr/kyoto/A2601/A260201/26013018/dtlmenu/"},{t:"AutoReserve — 교토 오코노미야키·몬자 (체인점 표기)", u:"https://autoreserve.com/ko/jp/kyoto/okonomiyaki-monjayaki"}]}
+    ];
+    KYOTO.forEach(function(r){ r.id = "kyoto-" + r.n; });
+    var KYOTO_AREAS = ["전체", "후시미이나리", "기요미즈·산넨자카", "기온", "니시키시장", "가와라마치·폰토초", "교토역", "아라시야마", "동선 외"];
+    var KYOTO_CATS = ["전체", "우동·소바", "라멘", "유도후·유바", "덮밥·텐동", "철판요리", "카페·디저트", "시장·노점", "고기", "기타"];
     // ---- 맛집 담기 저장 (쇼핑 목록과 같은 방식: localStorage + 서버 동기화) ----
     var FOOD_KEY = "jp-food-picked-v1";
     var FOOD_UNSAVED_KEY = "jp-food-unsaved-v1";
@@ -11757,6 +11869,7 @@
       if (typeof TOKYO !== "undefined") for (var j = 0; j < TOKYO.length; j++) if (TOKYO[j].id === id) return TOKYO[j];
       if (typeof YOKOHAMA !== "undefined") for (var k = 0; k < YOKOHAMA.length; k++) if (YOKOHAMA[k].id === id) return YOKOHAMA[k];
       if (typeof KYUSHU !== "undefined") for (var m = 0; m < KYUSHU.length; m++) if (KYUSHU[m].id === id) return KYUSHU[m];
+      if (typeof KYOTO !== "undefined") for (var q2 = 0; q2 < KYOTO.length; q2++) if (KYOTO[q2].id === id) return KYOTO[q2];
       return null;
     }
     function foodIsTokyo(r){ return !!(r && r.id && r.id.indexOf("tokyo-") === 0); }
@@ -11765,9 +11878,10 @@
       if (r.id.indexOf("tokyo-") === 0) return "tokyo";
       if (r.id.indexOf("yoko-") === 0) return "yokohama";
       if (r.id.indexOf("kyushu-") === 0) return "kyushu";
+      if (r.id.indexOf("kyoto-") === 0) return "kyoto";
       return "osaka";
     }
-    var FOOD_CITY_LABEL = { osaka: "오사카", tokyo: "도쿄", yokohama: "요코하마", kyushu: "큐슈" };
+    var FOOD_CITY_LABEL = { osaka: "오사카", tokyo: "도쿄", yokohama: "요코하마", kyushu: "큐슈", kyoto: "교토" };
     function saveFoodSaved(){
       try {
         var arr = Object.keys(foodPicked).map(function(id){
@@ -11862,14 +11976,15 @@
       osaka: { tab: "cityTabOsaka", title: "오사카 맛집 <span>59곳</span>", total: "59곳", mid: "숙소 도보권(도톤보리·난바) <b>34곳</b>", vids: "근거 영상 <b>10편</b>", intro: "한국 유튜브에서 TOP Pick·필수로 강하게 추천하거나, 인스타그램·틱톡 등 SNS에서 반복 추천된 곳만 모았어요. 광고·협찬 의심, 한 번만 가볍게 언급된 곳은 뺐습니다. 카드를 누르면 가격·추천 메뉴·가까운 역·근거가 그 자리에서 펼쳐져요." },
       tokyo: { tab: "cityTabTokyo", title: "도쿄 맛집 <span>69곳</span>", total: "69곳", mid: "지역 <b>12개 권역</b>", vids: "근거 영상·자료 <b>13개</b>", intro: "나의 시선 '도쿄 30끼'·주우재 도쿄 7끼처럼 한국 유튜브에서 강하게 추천하거나, 인스타그램·틱톡 등 SNS에서 반복 확인된 곳만 모았어요. 도쿄는 넓어서 신주쿠·시부야·긴자·아사쿠사 등 12개 지역으로 나눴습니다. 카드를 누르면 가격·추천 메뉴·가까운 역·근거가 그 자리에서 펼쳐져요." },
       yokohama: { tab: "cityTabYoko", title: "요코하마 맛집 <span>20곳</span>", total: "20곳", mid: "라멘 <b>6곳</b>", vids: "중화거리 <b>6곳</b>", intro: "면미남의 라멘 성지순례·중화거리 먹거리 영상에서 강하게 추천하거나, 여러 가이드·블로그에서 반복 추천된 곳만 모았어요. 이에케 라멘 원조부터 중화거리, 미나토미라이 카페까지 6개 지역으로 나눴습니다. 가격은 2025~2026년 자료 기준이고, 확인하지 못한 9곳은 '가격 미확인'으로 표시했어요. 20곳 모두 실제 가게와 대표 메뉴 사진을 확인해 넣었습니다. 카드를 누르면 가격·추천 메뉴·가까운 역·근거가 그 자리에서 펼쳐져요." },
-      kyushu: { tab: "cityTabKyushu", title: "큐슈 맛집 <span>30곳</span>", total: "30곳", mid: "후쿠오카 <b>19곳</b>", vids: "후쿠오카 외 <b>11곳</b>", intro: "후쿠오카(하카타·텐진·나카스·오호리공원)를 중심으로, 구마모토·가고시마·나가사키·벳푸/유후인에서 강력 추천 근거가 있는 곳만 모았어요. 하카타 라멘·모츠나베·야타이 같은 큐슈 대표 음식과 카페·디저트까지 담았습니다. 가격은 2025~2026년 자료 기준이고, 확인하지 못한 곳은 '가격 미확인'으로 표시했어요. 30곳 모두 실제 가게와 대표 메뉴 사진을 확인해 넣었습니다. 카드를 누르면 가격·추천 메뉴·가까운 역·근거가 그 자리에서 펼쳐져요." }
+      kyushu: { tab: "cityTabKyushu", title: "큐슈 맛집 <span>30곳</span>", total: "30곳", mid: "후쿠오카 <b>19곳</b>", vids: "후쿠오카 외 <b>11곳</b>", intro: "후쿠오카(하카타·텐진·나카스·오호리공원)를 중심으로, 구마모토·가고시마·나가사키·벳푸/유후인에서 강력 추천 근거가 있는 곳만 모았어요. 하카타 라멘·모츠나베·야타이 같은 큐슈 대표 음식과 카페·디저트까지 담았습니다. 가격은 2025~2026년 자료 기준이고, 확인하지 못한 곳은 '가격 미확인'으로 표시했어요. 30곳 모두 실제 가게와 대표 메뉴 사진을 확인해 넣었습니다. 카드를 누르면 가격·추천 메뉴·가까운 역·근거가 그 자리에서 펼쳐져요." },
+      kyoto: { tab: "cityTabKyoto", title: "교토 맛집 <span>31곳</span>", total: "31곳", mid: "1/14 동선 안 <b>25곳</b>", vids: "근거 영상·자료 <b>10개</b>", intro: "2027-01-14 교토 일정(후시미이나리→청수사→산넨자카·니넨자카→기온→니시키시장→가와라마치) 동선을 중심으로, 풍자 또간집 교토편·교토 TOP 5 영상에서 강하게 추천하거나 여러 가이드에서 반복 추천된 곳만 모았어요. 일정표 저녁 후보 하나타누키 가와라마치점도 따로 넣었습니다. 목요일(1/14) 휴무라 당일 못 가는 5곳은 카드에 표시했어요. 가격은 2025~2026년 자료 기준이고, 확인하지 못한 7곳은 '가격 미확인'으로 표시했어요. 실제 가게 사진은 확인하지 못해 사진 없이 넣었어요. 카드를 누르면 가격·추천 메뉴·가까운 역·근거가 그 자리에서 펼쳐져요." }
     };
-    function curFoodData(){ return foodCity === "tokyo" ? TOKYO : foodCity === "yokohama" ? YOKOHAMA : foodCity === "kyushu" ? KYUSHU : FOOD; }
-    function curFoodAreas(){ return foodCity === "tokyo" ? TOKYO_AREAS : foodCity === "yokohama" ? YOKO_AREAS : foodCity === "kyushu" ? KYUSHU_AREAS : FOOD_AREAS; }
-    function curFoodCats(){ return foodCity === "tokyo" ? TOKYO_CATS : foodCity === "yokohama" ? YOKO_CATS : foodCity === "kyushu" ? KYUSHU_CATS : FOOD_CATS; }
+    function curFoodData(){ return foodCity === "tokyo" ? TOKYO : foodCity === "yokohama" ? YOKOHAMA : foodCity === "kyushu" ? KYUSHU : foodCity === "kyoto" ? KYOTO : FOOD; }
+    function curFoodAreas(){ return foodCity === "tokyo" ? TOKYO_AREAS : foodCity === "yokohama" ? YOKO_AREAS : foodCity === "kyushu" ? KYUSHU_AREAS : foodCity === "kyoto" ? KYOTO_AREAS : FOOD_AREAS; }
+    function curFoodCats(){ return foodCity === "tokyo" ? TOKYO_CATS : foodCity === "yokohama" ? YOKO_CATS : foodCity === "kyushu" ? KYUSHU_CATS : foodCity === "kyoto" ? KYOTO_CATS : FOOD_CATS; }
     function syncFoodHeader(){
       var meta = FOOD_CITY_META[foodCity] || FOOD_CITY_META.osaka;
-      ["cityTabOsaka", "cityTabTokyo", "cityTabYoko", "cityTabKyushu"].forEach(function(tid){
+      ["cityTabOsaka", "cityTabTokyo", "cityTabYoko", "cityTabKyushu", "cityTabKyoto"].forEach(function(tid){
         var t = document.getElementById(tid);
         if (t) t.setAttribute("aria-pressed", tid === meta.tab ? "true" : "false");
       });
@@ -12008,7 +12123,7 @@
     function foodMapUrl(r){
       var clean = r.addr && r.addr.indexOf("미확인") === -1 && r.addr.indexOf("고정 주소") === -1;
       var mc = foodCityOf(r);
-      var msuf = mc === "tokyo" ? " 東京" : mc === "yokohama" ? " 横浜" : mc === "kyushu" ? " " + ((typeof KYUSHU_MAP_SUF !== "undefined" && KYUSHU_MAP_SUF[r.areaG]) || "九州") : " 大阪";
+      var msuf = mc === "tokyo" ? " 東京" : mc === "yokohama" ? " 横浜" : mc === "kyoto" ? " 京都" : mc === "kyushu" ? " " + ((typeof KYUSHU_MAP_SUF !== "undefined" && KYUSHU_MAP_SUF[r.areaG]) || "九州") : " 大阪";
       var q = r.jp + " " + (clean ? r.addr : "") + msuf;
       return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
     }
@@ -12063,7 +12178,7 @@
       var src = document.createElement("ul");
       src.className = "fsrc";
       (r.vids || []).forEach(function(vid){
-        var v = FOOD_VIDEOS[vid] || (typeof TOKYO_VIDEOS !== "undefined" ? TOKYO_VIDEOS[vid] : null) || (typeof YOKO_VIDEOS !== "undefined" ? YOKO_VIDEOS[vid] : null) || (typeof KYUSHU_VIDEOS !== "undefined" ? KYUSHU_VIDEOS[vid] : null);
+        var v = FOOD_VIDEOS[vid] || (typeof TOKYO_VIDEOS !== "undefined" ? TOKYO_VIDEOS[vid] : null) || (typeof YOKO_VIDEOS !== "undefined" ? YOKO_VIDEOS[vid] : null) || (typeof KYUSHU_VIDEOS !== "undefined" ? KYUSHU_VIDEOS[vid] : null) || (typeof KYOTO_VIDEOS !== "undefined" ? KYOTO_VIDEOS[vid] : null);
         if (!v) return;
         var li = document.createElement("li");
         var tag = document.createElement("span");
@@ -12135,7 +12250,7 @@
       function key(id){
         if (id === "food-kuromon") return [0, 999];
         var m = id.match(/(\d+)$/);
-        var rank = id.indexOf("tokyo-") === 0 ? 1 : id.indexOf("yoko-") === 0 ? 2 : id.indexOf("kyushu-") === 0 ? 3 : 0;
+        var rank = id.indexOf("tokyo-") === 0 ? 1 : id.indexOf("yoko-") === 0 ? 2 : id.indexOf("kyushu-") === 0 ? 3 : id.indexOf("kyoto-") === 0 ? 4 : 0;
         return [rank, m ? parseInt(m[1], 10) : 0];
       }
       return Object.keys(foodPicked).sort(function(a, b){
@@ -12251,6 +12366,7 @@
       fillVids("foodVidsT", typeof TOKYO_VIDEOS !== "undefined" ? TOKYO_VIDEOS : null);
       fillVids("foodVidsY", typeof YOKO_VIDEOS !== "undefined" ? YOKO_VIDEOS : null);
       fillVids("foodVidsK", typeof KYUSHU_VIDEOS !== "undefined" ? KYUSHU_VIDEOS : null);
+      fillVids("foodVidsKT", typeof KYOTO_VIDEOS !== "undefined" ? KYOTO_VIDEOS : null);
       var box = document.getElementById("foodVids");
       if (!box) return;
       Object.keys(FOOD_VIDEOS).forEach(function(k){
@@ -12293,6 +12409,8 @@
     if (cyTab) cyTab.addEventListener("click", function(){ setFoodCity("yokohama"); });
     var ckTab = document.getElementById("cityTabKyushu");
     if (ckTab) ckTab.addEventListener("click", function(){ setFoodCity("kyushu"); });
+    var cktTab = document.getElementById("cityTabKyoto");
+    if (cktTab) cktTab.addEventListener("click", function(){ setFoodCity("kyoto"); });
     renderFood();
     renderFoodPicked();
 
