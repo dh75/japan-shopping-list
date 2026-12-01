@@ -30,6 +30,10 @@ function defaultState() {
     // name such as saved / unsaved / deleted / restored / purchased / unpurchased.
     // Newest entries are at the end; the server keeps the newest 500.
     history: [],
+    // Saved restaurants (맛집 탭, 2026-12-01): entries { id, name, ... }
+    // stored verbatim like `saved`, so the page can keep snapshots
+    // (area, type, price) for rendering without the catalog.
+    foodSaved: [],
   };
 }
 
@@ -84,7 +88,12 @@ function isValidState(body) {
     (!Array.isArray(body.purchased) || body.purchased.every(okPurchasedEntry)) &&
     (!Array.isArray(body.bought) || body.bought.every(okPurchasedEntry));
   const historyOk = !Array.isArray(body.history) || body.history.every(okHistoryEntry);
-  return body.deleted.every(okEntry) && body.saved.every(okEntry) && purchasedOk && historyOk;
+  // foodSaved is optional for old clients; when present it must be an array
+  // of { id, name, ... } entries, stored verbatim like `saved`.
+  const foodSavedOk =
+    body.foodSaved === undefined ||
+    (Array.isArray(body.foodSaved) && body.foodSaved.every(okEntry));
+  return body.deleted.every(okEntry) && body.saved.every(okEntry) && purchasedOk && historyOk && foodSavedOk;
 }
 
 // Verify a Google ID token and return the user's opaque subject id (sub),
@@ -157,6 +166,7 @@ export default async function handler(req, res) {
     const merged = { ...defaultState(), ...state };
     merged.purchased = Array.isArray(merged.purchased) ? merged.purchased : [];
     merged.bought = merged.purchased;
+    merged.foodSaved = Array.isArray(merged.foodSaved) ? merged.foodSaved : [];
     return res.status(200).json({ ...merged, _source: 'blob' });
   }
 
@@ -200,6 +210,16 @@ export default async function handler(req, res) {
       const existing = await readState(blobPath);
       if (existing && Array.isArray(existing.history)) history = existing.history;
     }
+    // foodSaved: keep the incoming list when the page sends one (stored
+    // verbatim like `saved`); old clients post without it, so keep the
+    // stored list then instead of wiping it.
+    let foodSaved = [];
+    if (Array.isArray(body.foodSaved)) {
+      foodSaved = body.foodSaved.slice(0, 1000);
+    } else {
+      const existing = await readState(blobPath);
+      if (existing && Array.isArray(existing.foodSaved)) foodSaved = existing.foodSaved;
+    }
     const state = {
       version: 1,
       updatedAt: new Date().toISOString(),
@@ -209,6 +229,7 @@ export default async function handler(req, res) {
       bought: purchased,
       // Keep only the newest 500 history entries.
       history: history.slice(-500).map(normalizeHistoryEntry),
+      foodSaved,
     };
     try {
       await put(blobPath, JSON.stringify(state), {
