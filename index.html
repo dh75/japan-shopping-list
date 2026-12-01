@@ -441,6 +441,8 @@
       details.notice-details{margin:20px 0 6px}
       details.notice-details summary{cursor:pointer;font-weight:800;font-size:15.5px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:12px;padding:13px 16px;list-style:none}
       details.notice-details summary::-webkit-details-marker{display:none}
+      details.notice-details summary::after{content:"▾";float:right;font-weight:800}
+      details.notice-details[open] summary::after{content:"▴"}
       details.notice-details .notice{margin-top:8px}
       .crow{display:flex;gap:11px;align-items:stretch;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;scroll-margin-top:16px;text-align:left}
       .crow.selected{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
@@ -11065,7 +11067,7 @@
       if (hv) hv.hidden = v !== "home";
       if (v === "home") renderHome();
       var isCat = v === "catalog";
-      [".notice", ".toolbar", ".flow"].forEach(function(sel){
+      [".toolbar", ".flow"].forEach(function(sel){
         var el = document.querySelector(sel);
         if (el) el.classList.toggle("view-hidden", !isCat);
       });
