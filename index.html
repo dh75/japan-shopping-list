@@ -739,6 +739,59 @@
         .rlist a{flex-wrap:wrap}
         .hm-btns{margin-left:0}
       }
+
+      /* ==== approved design pass: stat-chip grid, banner crop, login buttons,
+         44px touch targets, footer ==== */
+      /* 1) hero stat chips: two-column grid on phones so the intro is about
+         half as tall; the long first chip spans both columns */
+      @media (max-width:760px){
+        .hero .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .hero .stats .stat:first-child{grid-column:1/-1}
+        .hero .stats .stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+      }
+      /* stat chips never split a Korean word mid-word (돈키호테, 일본 편의점):
+         lines break only at spaces; a single word longer than the chip still
+         wraps as a last resort so nothing overflows sideways */
+      .stat{word-break:keep-all;overflow-wrap:break-word}
+      /* hero stat chips read as two stacked lines: name + bold count on the
+         first line, the extra note small and gray underneath — the two never
+         share a line, so nothing interleaves when a chip wraps */
+      .hero .stats .stat{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.35}
+      .hero .stats .stat-main{word-break:keep-all;overflow-wrap:break-word}
+      .hero .stats .stat-sub{display:block;font-size:12px;color:var(--ink3);line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+      /* hero intro paragraph: Korean words stay whole (편의점, 유튜브) —
+         lines break only at spaces, with break-word as the overflow guard */
+      .hero p{word-break:keep-all;overflow-wrap:break-word}
+      /* 2) banner: favour the top of the illustration (map · passport ·
+         checklist) in the crop; on phones show the full 3:1 artwork so
+         nothing is cut at the screen edge */
+      .top-banner img{object-position:center 25%}
+      @media (max-width:760px){
+        .top-banner img{height:auto;aspect-ratio:2736/912}
+      }
+      /* 3) login buttons: the Google-rendered button in the guest CTA stays
+         hidden — the CTA's own button starts the login flow, which reveals
+         the Google button up in the auth bar with a wider gap */
+      #gisGuestBtn{display:none}
+      #gisFallbackWrap{margin-top:16px}
+      /* 4) touch targets: filter chips and list buttons up to the 44px level */
+      .chip{min-height:44px;display:inline-flex;align-items:center}
+      .btn{min-height:44px}
+      .storetab{min-height:44px}
+      .viewtab{min-height:44px}
+      .citytab{min-height:44px}
+      .rowpick,.rowbuy,.rowdel{min-height:44px;display:flex;align-items:center;justify-content:center}
+      .restore-one{min-height:44px;display:inline-flex;align-items:center}
+      .fpick{min-height:44px;display:inline-flex;align-items:center}
+      .browbtn{min-height:44px}
+      .qtybtn{height:44px}
+      .qtybtn.step{width:44px;min-width:44px}
+      .qtyinput{height:44px}
+      .fprow .rm{width:44px;height:44px}
+      /* 5) footer */
+      .site-footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 4px 6px;text-align:center;color:var(--ink3);font-size:13px;line-height:1.7}
+      .site-footer .fbrand{font-weight:800;color:var(--ink2);font-size:14.5px;margin:0 0 2px}
+      .site-footer p{margin:2px 0}
     </style>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
@@ -751,15 +804,15 @@
           <p class="hero-sub">일본 — 돈키호테 <span class="hl">150</span> + 편의점 <span class="hl">78</span></p>
           <p>따로 정리했던 <b>돈키호테 쇼핑리스트</b>와 <b>일본 편의점 쇼핑리스트</b>를 한 페이지로 합쳤어요. 한국 유튜브 영상을 교차 확인해 여러 영상에서 공통으로 추천된 제품에, 인스타그램·틱톡 등 SNS에서 화제가 된 제품까지 더한 리스트예요. 로그인하면 전체 목록을 검색하고, 살 것만 담아 나만의 리스트를 만들 수 있어요. 개수는 어느 화면에서든 같은 기준으로 셉니다 — 본 목록 228개(돈키호테 150 + 편의점 78)에 참고용 2개를 더한 전체 카드 230개예요.</p>
           <div class="stats">
-            <span class="stat">본 목록 <b id="statTotal">228개</b> <span id="statRef">(참고용 2개 별도 · 전체 카드 230개)</span></span>
-            <span class="stat">돈키호테 <b id="statDonki">150개</b> · 출처 영상 42개</span>
-            <span class="stat">편의점 <b id="statConv">78개</b> · 출처 영상 35개</span>
-            <span class="stat">카테고리 <b>16개</b></span>
-            <span class="stat">오사카 맛집 <b>59곳</b> · 근거 영상 10편</span>
-            <span class="stat">도쿄 맛집 <b>72곳</b> · 12개 지역</span>
-            <span class="stat">요코하마 맛집 <b>20곳</b> · 6개 지역</span>
-            <span class="stat">큐슈 맛집 <b>30곳</b> · 후쿠오카 중심 8개 지역</span>
-            <span class="stat">교토 맛집 <b>31곳</b> · 1/14 동선 중심 8개 지역</span>
+            <span class="stat"><span class="stat-main">본 목록 <b id="statTotal">228개</b></span><span class="stat-sub" id="statRef">(참고용 2개 별도 · 전체 카드 230개)</span></span>
+            <span class="stat"><span class="stat-main">돈키호테 <b id="statDonki">150개</b></span><span class="stat-sub">출처 영상 42개</span></span>
+            <span class="stat"><span class="stat-main">편의점 <b id="statConv">78개</b></span><span class="stat-sub">출처 영상 35개</span></span>
+            <span class="stat"><span class="stat-main">카테고리 <b>16개</b></span></span>
+            <span class="stat"><span class="stat-main">오사카 맛집 <b>59곳</b></span><span class="stat-sub">근거 영상 10편</span></span>
+            <span class="stat"><span class="stat-main">도쿄 맛집 <b>72곳</b></span><span class="stat-sub">12개 지역</span></span>
+            <span class="stat"><span class="stat-main">요코하마 맛집 <b>20곳</b></span><span class="stat-sub">6개 지역</span></span>
+            <span class="stat"><span class="stat-main">큐슈 맛집 <b>30곳</b></span><span class="stat-sub">후쿠오카 중심 8개 지역</span></span>
+            <span class="stat"><span class="stat-main">교토 맛집 <b>31곳</b></span><span class="stat-sub">1/14 동선 중심 8개 지역</span></span>
           </div>
         </div>
         <figure>
@@ -1529,6 +1582,11 @@
         </div>
       </section>
       </div>
+      <footer class="site-footer">
+        <p class="fbrand">다마바 — 일본 쇼핑리스트</p>
+        <p>돈키호테 150개 · 편의점 78개 · 맛집 212곳 (오사카 · 도쿄 · 요코하마 · 큐슈 · 교토)</p>
+        <p>가격과 영업 정보는 조사 시점 기준이라 실제와 다를 수 있어요.</p>
+      </footer>
     </div>
     <div class="floatbtns" id="floatBtns" hidden>
       <button type="button" id="toTop10Btn" class="sub">TOP 10 보기</button>
@@ -10526,10 +10584,9 @@
         var gb = document.getElementById("gisGuestBtn");
         if (gb) google.accounts.id.renderButton(gb, { theme: "outline", size: "large", type: "standard", text: "signin_with", shape: "rectangular", locale: "ko" });
         gisInitialized = true;
-        // Show Google's own rendered button right away, so signing in is a
-        // single click on the official button — no extra first click that
-        // only reveals it (that two-step flow is what made login feel broken).
-        showGisFallback();
+        // The Google-rendered button stays hidden in the intro so it does
+        // not stack against the site's own login button; startGoogleLogin()
+        // reveals it (showGisFallback) when a login button is clicked.
       } catch (e) { return false; }
       return true;
     }
