@@ -395,6 +395,14 @@
       .picked-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
       .picked-empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:30px 20px;text-align:center;color:var(--ink2);font-size:14.5px;line-height:1.6;margin-top:18px}
       .picked-empty[hidden]{display:none}
+      .picked-tabs{display:flex;gap:6px;background:var(--surface2);border-radius:11px;padding:5px;margin:16px 0 0}
+      .picked-tabs .ptab{flex:1;border:0;background:transparent;color:var(--ink2);border-radius:8px;padding:10px 8px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+      .picked-tabs .ptab[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+      .picked-tabs .ptab .vn{font-size:13px;font-weight:700;opacity:.75;margin-left:5px}
+      .picked-food-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px 18px;margin-top:18px}
+      .picked-food-card[hidden]{display:none}
+      .fprow.clickable{cursor:pointer}
+      .fprow.clickable:hover .nm{text-decoration:underline;text-underline-offset:3px}
       @media (max-width:640px){.picked-head{flex-direction:column}.picked-actions{width:100%}.picked-actions .btn{flex:1;justify-content:center}.viewtab{flex:1 1 42%;font-size:14.5px;padding:10px 6px}}
       .brow{align-items:flex-start}
       .brow .th{width:76px;height:76px}
@@ -1183,6 +1191,11 @@
               <button class="btn primary" id="backFromPickedBtn" type="button">전체 목록 보기</button>
             </div>
           </div>
+          <div class="picked-tabs" role="group" aria-label="담은 목록 구분">
+            <button class="ptab" type="button" id="pickedTabShop" aria-pressed="true">쇼핑<span class="vn" id="pickedTabShopCount">0개</span></button>
+            <button class="ptab" type="button" id="pickedTabFood" aria-pressed="false">맛집<span class="vn" id="pickedTabFoodCount">0곳</span></button>
+          </div>
+          <div id="pickedShopTools">
           <div class="bp-track" aria-hidden="true"><div class="bp-fill" id="pickedProgressFill" style="width:0%"></div></div>
           <p class="bp-text" id="pickedProgressText"></p>
           <div class="list-controls">
@@ -1198,9 +1211,15 @@
           </div>
           <div class="totals" id="pickedTotals"></div>
           <details class="copyprev"><summary>복사 형식 미리보기 — 이렇게 복사돼요</summary><pre id="pickedCopyPreview"></pre></details>
+          </div>
+          <div id="pickedFoodTools" hidden>
+            <details class="copyprev"><summary>복사 형식 미리보기 — 이렇게 복사돼요</summary><pre id="pickedFoodCopyPreview"></pre></details>
+          </div>
         </div>
         <div class="picked-empty" id="pickedEmpty" hidden>아직 담은 제품이 없어요.<br />전체 목록에서 사고 싶은 제품의 <b>담기</b>를 눌러 보세요. 여기에 사진·가격·파는 곳과 함께 따로 모여요.</div>
         <div id="pickedListWrap"></div>
+        <div class="picked-empty" id="pickedFoodEmpty" hidden>아직 담은 맛집이 없어요.<br />맛집 탭에서 가고 싶은 가게의 <b>담기</b>를 눌러 보세요. 여기에 가게 이름·지역·가격과 함께 따로 모여요.</div>
+        <div class="picked-food-card" id="pickedFoodWrap" hidden></div>
       </section>
 
       <section class="bought-page" id="boughtView" hidden aria-label="구매한 목록 페이지">
@@ -9461,7 +9480,7 @@
     var UNBOUGHT_KEY = "jp-shopping-list-unbought-v1";
     var HISTORY_KEY = "jp-shopping-list-history-v1";
     var state = { q: "", store: "all", cat: "all", brand: "all", only: false, sort: "default", priceBand: "all" };
-    var listState = { pickedQ: "", pickedSort: "added", boughtQ: "", boughtSort: "boughtAt", histFilter: "all", histLimit: 30 };
+    var listState = { pickedQ: "", pickedSort: "added", pickedTab: "shop", boughtQ: "", boughtSort: "boughtAt", histFilter: "all", histLimit: 30 };
     var selectedId = null;
 
     function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -10400,9 +10419,14 @@
     if (backInfoBtnEl) backInfoBtnEl.addEventListener("click", function(){ setView("catalog"); });
     var copyPickedBtnEl = document.getElementById("copyPickedBtn");
     if (copyPickedBtnEl) copyPickedBtnEl.addEventListener("click", function(){
+      if (listState.pickedTab === "food") { copyFoodPicked(); return; }
       var cb = document.getElementById("copyBtn");
       if (cb) cb.click();
     });
+    var pickedTabShopEl = document.getElementById("pickedTabShop");
+    if (pickedTabShopEl) pickedTabShopEl.addEventListener("click", function(){ listState.pickedTab = "shop"; renderPickedPage(); });
+    var pickedTabFoodEl = document.getElementById("pickedTabFood");
+    if (pickedTabFoodEl) pickedTabFoodEl.addEventListener("click", function(){ listState.pickedTab = "food"; renderPickedPage(); });
     var copyBoughtBtnEl = document.getElementById("copyBoughtBtn");
     if (copyBoughtBtnEl) copyBoughtBtnEl.addEventListener("click", function(){
       var sel = boughtItems();
@@ -11092,9 +11116,74 @@
       var pItems = pickedItems();
       var bItems = boughtItems();
       var total = pItems.length;
+      var fIds = (typeof foodPicked !== "undefined" && foodPicked && typeof foodPickedIdsSorted === "function") ? foodPickedIdsSorted() : [];
+      var isFood = listState.pickedTab === "food";
+      var tabShopEl = document.getElementById("pickedTabShop");
+      var tabFoodEl = document.getElementById("pickedTabFood");
+      if (tabShopEl) tabShopEl.setAttribute("aria-pressed", isFood ? "false" : "true");
+      if (tabFoodEl) tabFoodEl.setAttribute("aria-pressed", isFood ? "true" : "false");
+      var tscEl = document.getElementById("pickedTabShopCount");
+      if (tscEl) tscEl.textContent = total + "개";
+      var tfcEl = document.getElementById("pickedTabFoodCount");
+      if (tfcEl) tfcEl.textContent = fIds.length + "곳";
+      var shopToolsEl = document.getElementById("pickedShopTools");
+      if (shopToolsEl) shopToolsEl.hidden = isFood;
+      var foodToolsEl = document.getElementById("pickedFoodTools");
+      if (foodToolsEl) foodToolsEl.hidden = !isFood;
+      var fWrap = document.getElementById("pickedFoodWrap");
+      var fEmpty = document.getElementById("pickedFoodEmpty");
+      var cpBtnEl = document.getElementById("copyPickedBtn");
       var hc = document.getElementById("pickedHeadCount");
-      if (hc) hc.textContent = total ? total + "개" : "";
       var sum = document.getElementById("pickedSummary");
+      if (isFood) {
+        if (hc) hc.textContent = fIds.length ? fIds.length + "곳" : "";
+        if (sum) sum.textContent = fIds.length ? ("가고 싶어서 담아 둔 맛집 " + fIds.length + "곳이에요. 가게를 누르면 맛집 상세로 이동해요.") : "아직 담은 맛집이 없어요. 맛집 탭에서 가고 싶은 가게를 담으면 여기에 모여요.";
+        var pEmpty0 = document.getElementById("pickedEmpty");
+        if (pEmpty0) pEmpty0.hidden = true;
+        wrap.style.display = "none";
+        if (fEmpty) fEmpty.hidden = fIds.length > 0;
+        if (fWrap) {
+          fWrap.hidden = !fIds.length;
+          fWrap.innerHTML = "";
+          fIds.forEach(function(id){
+            var r = foodById(id);
+            if (!r) return;
+            var row = document.createElement("div");
+            row.className = "fprow clickable";
+            row.setAttribute("data-goto", id);
+            row.setAttribute("title", "맛집 상세로 이동");
+            if (id !== "food-kuromon") {
+              var psrc = foodImg(r);
+              if (psrc) {
+                var fimg = document.createElement("img");
+                fimg.src = psrc; fimg.alt = ""; fimg.loading = "lazy";
+                row.appendChild(fimg);
+              } else {
+                var pno = document.createElement("span");
+                pno.className = "noimg"; pno.textContent = "사진 미확인";
+                row.appendChild(pno);
+              }
+            }
+            var nm = document.createElement("div");
+            nm.className = "nm";
+            nm.textContent = r.name;
+            var sm = document.createElement("small");
+            sm.textContent = FOOD_CITY_LABEL[foodCityOf(r)] + " · " + r.area + " · " + r.kind + " · " + r.price;
+            nm.appendChild(sm);
+            row.appendChild(nm);
+            fWrap.appendChild(row);
+          });
+        }
+        var fPrev = document.getElementById("pickedFoodCopyPreview");
+        if (fPrev) fPrev.textContent = fIds.length ? foodCopyText() : "담은 맛집이 없어서 복사할 내용이 없어요.";
+        if (cpBtnEl) { cpBtnEl.disabled = !fIds.length; cpBtnEl.textContent = "담은 맛집 복사"; }
+        return;
+      }
+      wrap.style.display = "";
+      if (fWrap) { fWrap.hidden = true; fWrap.innerHTML = ""; }
+      if (fEmpty) fEmpty.hidden = true;
+      if (cpBtnEl) cpBtnEl.textContent = "담은 목록 복사";
+      if (hc) hc.textContent = total ? total + "개" : "";
       if (sum) {
         if (!total) sum.textContent = "아직 담은 제품이 없어요. 전체 목록에서 살 것을 담으면 여기에 사진·가격·파는 곳과 함께 모여요.";
         else { var qt0 = totalsFor(pItems); sum.textContent = "살 예정 총 " + qt0.planned + "개 중 " + qt0.boughtN + "개를 샀고, 아직 " + qt0.remain + "개가 남았어요. 담은 종류는 " + total + "가지예요. ‘상세 보기’를 누르면 추천 이유와 근거 영상까지 볼 수 있어요."; }
