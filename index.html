@@ -908,7 +908,7 @@
         <button class="viewtab buy" type="button" data-viewtab="bought" aria-pressed="false">구매한 목록<span class="vn" id="boughtNavCount">0개</span></button>
         <button class="viewtab" type="button" data-viewtab="dashboard" aria-pressed="false">내 기록</button>
         <button class="viewtab" type="button" data-viewtab="info" aria-pressed="false">참고 정보</button>
-        <button class="viewtab food" type="button" data-viewtab="food" aria-pressed="false">맛집<span class="vn" id="foodNavCount">0곳</span></button>
+        <button class="viewtab food" type="button" data-viewtab="food" aria-pressed="false">맛집</button>
       </nav>
       <details class="notice-details" id="noticeDetails"><summary>사기 전에 꼭 확인 — 반입 금지·현지에서 먹을 것 요약 (눌러서 펼치기)</summary>
       <div class="notice" role="note">
@@ -1406,20 +1406,6 @@
           <p class="food-result" id="foodResultLine"></p>
           <div class="food-grid" id="foodGrid"></div>
           <p class="empty" id="foodEmpty" hidden>조건에 맞는 가게가 없어요.<br />검색어나 필터를 바꿔 보세요.</p>
-        </div>
-
-        <div class="food-card" id="foodPickedCard">
-          <div class="picked-head">
-            <div>
-              <h2>담은 맛집 <span id="foodPickedHeadCount"></span></h2>
-              <p>현지에서 찾아갈 곳만 따로 모아 둔 목록이에요. 쇼핑 목록과 함께 내 계정에 저장돼요.</p>
-            </div>
-            <div class="picked-actions">
-              <button class="btn primary" id="foodCopyBtn2" type="button">담은 맛집 복사</button>
-            </div>
-          </div>
-          <div id="foodPickedWrap"></div>
-          <details class="copyprev"><summary>복사 형식 미리보기 — 이렇게 복사돼요</summary><pre id="foodCopyPreview"></pre></details>
         </div>
 
         <div class="food-card food-block" data-cityblock="osaka">
@@ -12136,12 +12122,8 @@
         b.classList.toggle("on", on);
         b.textContent = on ? "담김 ✓" : "담기";
       });
-      var nav = document.getElementById("foodNavCount");
-      if (nav) nav.textContent = n + "곳";
-      var hc = document.getElementById("foodPickedHeadCount");
-      if (hc) hc.textContent = n ? n + "곳" : "";
       var dis = n === 0;
-      ["foodCopyBtn", "foodCopyBtn2"].forEach(function(bid){
+      ["foodCopyBtn"].forEach(function(bid){
         var b = document.getElementById(bid);
         if (b) b.disabled = dis;
       });
@@ -12471,54 +12453,7 @@
       return lines.join("\n");
     }
     function renderFoodPicked(){
-      var wrap = document.getElementById("foodPickedWrap");
-      if (!wrap) return;
-      wrap.innerHTML = "";
-      var ids = foodPickedIdsSorted();
-      if (!ids.length) {
-        var p = document.createElement("p");
-        p.className = "food-empty-pick";
-        p.textContent = "아직 담은 맛집이 없어요. 위 목록에서 가고 싶은 가게의 ‘담기’를 눌러 보세요.";
-        wrap.appendChild(p);
-      } else {
-        ids.forEach(function(id){
-          var r = foodById(id);
-          if (!r) return;
-          var row = document.createElement("div");
-          row.className = "fprow";
-          if (id !== "food-kuromon") {
-            var psrc = foodImg(r);
-            if (psrc) {
-              var img = document.createElement("img");
-              img.src = psrc;
-              img.alt = "";
-              img.loading = "lazy";
-              row.appendChild(img);
-            } else {
-              var pno = document.createElement("span");
-              pno.className = "noimg";
-              pno.textContent = "사진 미확인";
-              row.appendChild(pno);
-            }
-          }
-          var nm = document.createElement("div");
-          nm.className = "nm";
-          nm.textContent = r.name;
-          var sm = document.createElement("small");
-          sm.textContent = FOOD_CITY_LABEL[foodCityOf(r)] + " · " + r.area + " · " + r.price;
-          nm.appendChild(sm);
-          var rm = document.createElement("button");
-          rm.type = "button";
-          rm.className = "rm";
-          rm.textContent = "✕";
-          rm.setAttribute("aria-label", r.name + " 빼기");
-          rm.setAttribute("data-fpick", id);
-          row.appendChild(nm); row.appendChild(rm);
-          wrap.appendChild(row);
-        });
-      }
-      var prev = document.getElementById("foodCopyPreview");
-      if (prev) prev.textContent = ids.length ? foodCopyText() : "담은 맛집이 없어서 복사할 내용이 없어요.";
+      // 담은 맛집 목록은 담은 목록 탭에서 보여요. 맛집 탭에는 별도 카드가 없어 UI 동기화만 해요.
       foodSyncUI();
     }
     function copyFoodPicked(){
@@ -12591,7 +12526,7 @@
       foodOnlyEl.setAttribute("aria-pressed", foodState.only ? "true" : "false");
       renderFood();
     });
-    ["foodCopyBtn", "foodCopyBtn2"].forEach(function(bid){
+    ["foodCopyBtn"].forEach(function(bid){
       var b = document.getElementById(bid);
       if (b) b.addEventListener("click", copyFoodPicked);
     });
