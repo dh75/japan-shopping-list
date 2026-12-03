@@ -403,6 +403,12 @@
       .picked-food-card[hidden]{display:none}
       .fprow.clickable{cursor:pointer}
       .fprow.clickable:hover .nm{text-decoration:underline;text-underline-offset:3px}
+      .fprow.clickable:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+      .fprow.clickable .fpchev{flex:none;font-size:12.5px;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+      .fprow.clickable[aria-expanded="true"] .nm{color:var(--accent-ink)}
+      .picked-food-card .fdetail{margin:6px 0 16px}
+      .picked-food-card .fdetail .dimg{height:260px}
+      @media (max-width:560px){.picked-food-card .fdetail .dimg{height:190px}.picked-food-card .fdetail .dimg.noimg{height:84px}}
       @media (max-width:640px){.picked-head{flex-direction:column}.picked-actions{width:100%}.picked-actions .btn{flex:1;justify-content:center}.viewtab{flex:1 1 42%;font-size:14.5px;padding:10px 6px}}
       .brow{align-items:flex-start}
       .brow .th{width:76px;height:76px}
@@ -11003,6 +11009,8 @@
     // Which item's full detail is open inside each list page
     // ("picked" / "bought" / "remain") — same detail card as the catalog.
     var listDetail = { picked: null, bought: null, remain: null };
+    // Which picked restaurant's detail is expanded inline on the picked page's food tab
+    var pickedFoodDetailId = null;
     function fmtDate(iso){
       var d = new Date(iso);
       if (isNaN(d.getTime())) return "";
@@ -11137,21 +11145,25 @@
       var sum = document.getElementById("pickedSummary");
       if (isFood) {
         if (hc) hc.textContent = fIds.length ? fIds.length + "곳" : "";
-        if (sum) sum.textContent = fIds.length ? ("가고 싶어서 담아 둔 맛집 " + fIds.length + "곳이에요. 가게를 누르면 맛집 상세로 이동해요.") : "아직 담은 맛집이 없어요. 맛집 탭에서 가고 싶은 가게를 담으면 여기에 모여요.";
+        if (sum) sum.textContent = fIds.length ? ("가고 싶어서 담아 둔 맛집 " + fIds.length + "곳이에요. 가게를 누르면 상세 정보가 그 자리에서 펼쳐져요. 다시 누르면 접혀요.") : "아직 담은 맛집이 없어요. 맛집 탭에서 가고 싶은 가게를 담으면 여기에 모여요.";
         var pEmpty0 = document.getElementById("pickedEmpty");
         if (pEmpty0) pEmpty0.hidden = true;
         wrap.style.display = "none";
         if (fEmpty) fEmpty.hidden = fIds.length > 0;
+        if (pickedFoodDetailId && fIds.indexOf(pickedFoodDetailId) === -1) pickedFoodDetailId = null;
         if (fWrap) {
           fWrap.hidden = !fIds.length;
           fWrap.innerHTML = "";
           fIds.forEach(function(id){
             var r = foodById(id);
             if (!r) return;
+            var isOpen = pickedFoodDetailId === id;
             var row = document.createElement("div");
             row.className = "fprow clickable";
-            row.setAttribute("data-goto", id);
-            row.setAttribute("title", "맛집 상세로 이동");
+            row.setAttribute("role", "button");
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            row.setAttribute("title", isOpen ? "상세 접기" : "상세 보기");
             if (id !== "food-kuromon") {
               var psrc = foodImg(r);
               if (psrc) {
@@ -11171,7 +11183,26 @@
             sm.textContent = FOOD_CITY_LABEL[foodCityOf(r)] + " · " + r.area + " · " + r.kind + " · " + r.price;
             nm.appendChild(sm);
             row.appendChild(nm);
+            var chev = document.createElement("span");
+            chev.className = "fpchev";
+            chev.textContent = isOpen ? "접기 ▴" : "상세 ▾";
+            row.appendChild(chev);
+            (function(rid){
+              function togglePickedFood(){
+                pickedFoodDetailId = (pickedFoodDetailId === rid) ? null : rid;
+                renderPickedPage();
+                if (pickedFoodDetailId === rid) {
+                  var dEl = document.getElementById("fdetail-picked-" + rid);
+                  if (dEl) dEl.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+                }
+              }
+              row.addEventListener("click", togglePickedFood);
+              row.addEventListener("keydown", function(ev){
+                if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); togglePickedFood(); }
+              });
+            })(id);
             fWrap.appendChild(row);
+            if (isOpen && typeof buildFoodDetail === "function") fWrap.appendChild(buildFoodDetail(r, "picked"));
           });
         }
         var fPrev = document.getElementById("pickedFoodCopyPreview");
@@ -12280,10 +12311,10 @@
       var q = r.jp + " " + (clean ? r.addr : "") + msuf;
       return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
     }
-    function buildFoodDetail(r){
+    function buildFoodDetail(r, ctx){
       var d = document.createElement("div");
       d.className = "fdetail";
-      d.id = "fdetail";
+      d.id = ctx === "picked" ? "fdetail-picked-" + r.id : "fdetail";
       var dsrc = foodImg(r);
       if (dsrc) {
         var img = document.createElement("img");
@@ -12308,7 +12339,7 @@
       pad.appendChild(jp);
       var dl = document.createElement("dl");
       dl.className = "fkv";
-      [["종류", r.kind], ["지역", r.area], ["가까운 역", r.station], ["주소", r.addr], ["1인 가격", r.price + (r.priceSub ? " (" + r.priceSub + ")" : "")], ["추천 메뉴", r.menu]].forEach(function(pair){
+      [["도시", FOOD_CITY_LABEL[foodCityOf(r)]], ["종류", r.kind], ["지역", r.area], ["가까운 역", r.station], ["주소", r.addr], ["1인 가격", r.price + (r.priceSub ? " (" + r.priceSub + ")" : "")], ["추천 메뉴", r.menu]].forEach(function(pair){
         var dt = document.createElement("dt"); dt.textContent = pair[0];
         var dd = document.createElement("dd"); dd.textContent = pair[1];
         dl.appendChild(dt); dl.appendChild(dd);
@@ -12374,6 +12405,16 @@
       pb.type = "button";
       pb.className = "btn fpick";
       pb.setAttribute("data-fpick", r.id);
+      if (ctx === "picked") {
+        pb.textContent = "담기 취소";
+        pb.classList.add("on");
+        pb.addEventListener("click", function(e){
+          e.stopPropagation();
+          pickedFoodDetailId = null;
+          toggleFoodPick(r.id);
+          renderPickedPage();
+        });
+      }
       var ma = document.createElement("a");
       ma.className = "btn";
       ma.target = "_blank";
@@ -12384,7 +12425,10 @@
       cb.type = "button";
       cb.className = "btn";
       cb.textContent = "닫기";
-      cb.addEventListener("click", function(){ foodDetailId = null; renderFood(); });
+      cb.addEventListener("click", function(){
+        if (ctx === "picked") { pickedFoodDetailId = null; renderPickedPage(); }
+        else { foodDetailId = null; renderFood(); }
+      });
       acts.appendChild(pb); acts.appendChild(ma); acts.appendChild(cb);
       pad.appendChild(acts);
       d.appendChild(pad);
