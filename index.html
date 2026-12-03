@@ -1396,7 +1396,6 @@
             <span class="stat">전체 <b id="foodStatTotal">59곳</b></span>
             <span class="stat" id="foodStatMid">숙소 도보권(도톤보리·난바) <b>34곳</b></span>
             <span class="stat" id="foodStatVids">근거 영상 <b>10편</b></span>
-            <span class="stat">담은 곳 <b id="foodPickedStat">0곳</b></span>
           </div>
           <div class="list-controls">
             <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="foodQ" type="search" placeholder="가게 이름, 메뉴, 동네로 검색" aria-label="맛집 검색" autocomplete="off" /></label>
@@ -12139,8 +12138,6 @@
       });
       var nav = document.getElementById("foodNavCount");
       if (nav) nav.textContent = n + "곳";
-      var st = document.getElementById("foodPickedStat");
-      if (st) st.textContent = n + "곳";
       var hc = document.getElementById("foodPickedHeadCount");
       if (hc) hc.textContent = n ? n + "곳" : "";
       var dis = n === 0;
